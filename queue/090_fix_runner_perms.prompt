@@ -1,0 +1,16 @@
+You are Claude on the Pi, launched by the claude-supervisor. This is a PLAIN job (no WORKFLOW header): a fix round on the live workflow runner, driven desk-side like the 085 round. Build and seal only — install nothing.
+
+DEFECT (ACTUAL / ORIGINAL / scope=no — fix this and only this):
+Live-demonstrated 2026-12-30 14:56 PT on the runner's first real build. 089_ncaa_early_post returned and the runner HALTED: "RETURN.md unusable ([Errno 13] Permission denied: 'RETURN.md')". Cause: build sessions run as uid claude under the supervisor's umask and create their outputs claude-only — RETURN.md is 0660 claude:claude, stage/ is 0770 claude:claude — and the runner (uid claude-sup) is neither owner nor in group claude, so it cannot read them. The same wall blocks every runner read of session outputs: the build RETURN (WORKFLOW-SEAL block), stage/SEAL.json and every sealed payload file (the snapshot copy), sweep reports under builds/<job>/sweeps/ (attestation), and fix/recal RETURNs. The 083/085 sandboxes ran single-uid, so this never showed — same blind spot as R0-1.
+
+Ryan has stopped the 089 build (desk closed it in the runner, state RELEASED). Its seal (25839982…) stays on disk; the desk will sweep it after this fix lands. Do not touch 089's files.
+
+REQUIREMENTS:
+- The fix must work with files exactly as sessions create them today (0660 files, 0770 dirs, umask-077 children). Sessions must not have to remember chmod steps for the flow to work.
+- Do not weaken the runner's self-check, and do not give claude-sup broad read access to /home/claude. Constrain any new read path to workflow build outputs (RETURNs, seal trees, sweep reports of builds the runner itself is driving). The mechanism is your design call — e.g. supervisor-side copying at resolve time (the resolved() pattern that fixed R0-1 for prompts), a constrained group/ACL on build dirs the runner creates, or another shape you can defend in the RETURN.
+- Base is the LIVE code: supervisor ddd117e15d9e…, runner a591e4302db6…. Verify both hashes before starting; if either differs, stop and report.
+- TESTS MUST REPRODUCE THE REAL TWO-UID ARRANGEMENT: sessions running as uid claude, the runner as claude-sup, files at production modes. A single-uid sandbox pass does not count as evidence for this fix.
+- END-TO-END PROOF REQUIRED: in the sandbox, drive a throwaway WORKFLOW seed build with session-realistic permissions from BUILDING through all three sweeps to TAP_WAITING (dry-run finalize included) with zero permission errors.
+- Keep the change minimal: workflow_runner.py and/or claude_supervisor.py, templates only if the mechanism needs them, install_root.sh pins updated. Plain-job behaviour must stay byte-identical in effect, as before.
+
+DELIVERABLES: stage/ with SHA256SUMS seal and a RETURN.md in the 085 format — pins table (supervisor, runner, each template, sudoers drop-in, install_root.sh), what changed and why, test evidence incl. the two-uid end-to-end run, findings stamped class + origin, and your recommendation. The desk runs re-check + MEGA + hostile as separate plain jobs against your seal, then presents Ryan the apply tap (install_root.sh root step, same pattern as 083).
