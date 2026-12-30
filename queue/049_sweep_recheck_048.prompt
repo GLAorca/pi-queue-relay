@@ -1,0 +1,16 @@
+You are Claude on the Pi, launched by the claude-supervisor. SWEEP JOB — RE-CHECK gate for the 048 ship-install fold-in. Independent session: you did not build this. Read-only toward production and toward the staged files: DO NOT modify anything in builds/048_ship_install_fold_fixes/ — any change makes a new seal and all three sweeps re-run. Work in your own build dir.
+
+THE SEAL YOU ARE SWEEPING (name both hashes in your RETURN):
+- stage/ship-install sha256 c89d3f04fd51cbd8465a0ff65046ecf096d5a1b3f04a82b257819ea2f140ef67
+- stage/install_root.sh sha256 e8bab18f54cbda1961f2ddf868c2b927d12ba8fd9273af5b5f8c58b4bc6dcb5d
+Both in /home/claude/builds/048_ship_install_fold_fixes/stage/. Verify the hashes yourself first; if either differs, STOP and report — you would be sweeping the wrong bytes.
+
+YOUR GATE: re-check. Read the staged ship-install line by line against the full spec chain: the 042 design (builds/042_dumb_installer/RETURN.md), the 043 findings register (builds/043_retro_sweep_ship_install/RETURN.md), the 045 format-2 gate (builds/045_ship_install_sweep_gate/RETURN.md), and the 048 fold claims (builds/048_ship_install_fold_fixes/RETURN.md §2). Confirm or refute, from the code, with line references:
+1. Each folded fix (F1, F3, F4, F5, F6, F7, F8-cheap-half, F9, F10) does what 048 claims, and F2/X1 remain closed for format 2.
+2. The format-2 sweep gate is unchanged from 045 except where the fix list touches it.
+3. The diff against 045's staged file (048's base/ copies) is confined to the fix list — flag anything outside it.
+4. install_root.sh pins the new hash, refuses unless live is still 42ef91a8…6f390, and its smoke expectation is correct.
+5. The CONFIG block is byte-identical to the live installer (one root: /home/orca-gla/orca).
+Re-run the 048 test suite yourself (bash test/run_tests.sh in a copy of 048's test tree) and report the count you observe, not the count 048 reported.
+
+RETURN.md must state: the two hashes you swept; `verdict: PASS` or `verdict: FAIL` on its own line; findings stamped ACTUAL/MARGINAL/THEORETICAL with reasoning; and the test count you observed. PASS means no ACTUAL findings.

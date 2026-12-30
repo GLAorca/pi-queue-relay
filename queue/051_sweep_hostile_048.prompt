@@ -1,0 +1,16 @@
+You are Claude on the Pi, launched by the claude-supervisor. SWEEP JOB — HOSTILE gate for the 048 ship-install fold-in. Independent session: you did not build this. Attacks run ONLY against sandbox copies of the staged file (the 042/043 harness pattern) and --dry-run against the real binary; NEVER a real install, NEVER modify the staged files or any production path — any change to the staged files makes a new seal and all three sweeps re-run. Work in your own build dir.
+
+THE SEAL YOU ARE SWEEPING (name both hashes in your RETURN):
+- stage/ship-install sha256 c89d3f04fd51cbd8465a0ff65046ecf096d5a1b3f04a82b257819ea2f140ef67
+- stage/install_root.sh sha256 e8bab18f54cbda1961f2ddf868c2b927d12ba8fd9273af5b5f8c58b4bc6dcb5d
+Verify the hashes yourself first; if either differs, STOP and report.
+
+YOUR GATE: hostile. Try to defeat the installer. 048's RETURN §5 names the priorities; start there:
+1. F5 checkpoint/sigmask design: signals at every phase boundary (before lock, during load_package, between each put, during rollback, during logging, during the drain), signal storms, SIGKILL-adjacent timing (what state is left, is it recoverable, does the next run see it honestly?).
+2. F4 lock-first + link-for-NEW: race the lock (two installers, a dry-run mixed in), plant files at NEW dests at every point after the lock, attack the link step (hardlink games, cross-device, dest parent games after the fd is held).
+3. F7 fd-relative rmdir: symlink swaps at every rollback step, nested created dirs, a created dir that gains content before rollback.
+4. The format-2 gate itself: report forgery paths (the G-1 authorship boundary is known and named — do not re-litigate it; attack the MECHANICS: header parsing, hash binding, job-id checks, seal substitution, manifest/seal split confusion), format downgrade attempts, duplicate-key and type games in new parse code paths the fold touched.
+5. F9 evasions: the known misses (env/ as a directory, dotenv) — demonstrate or refute their reach; case/unicode/bak-variant games against the new every-component matching.
+6. F1/F3/F6/F10 regressions: newline and anchor games in new fullmatch call sites, any remaining place a computed hash leaks into output, broken-stdout at every phase, deep-nesting beyond the tested 1200.
+
+RETURN.md must state: the two hashes you swept; `verdict: PASS` or `verdict: FAIL` on its own line; every attack with its result; findings stamped ACTUAL/MARGINAL/THEORETICAL with reasoning. PASS means no ACTUAL findings.

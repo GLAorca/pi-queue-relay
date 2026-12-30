@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. SWEEP JOB — MEGA gate for the 048 ship-install fold-in. Independent session: you did not build this. Read-only toward production and toward the staged files: DO NOT modify anything in builds/048_ship_install_fold_fixes/ — any change makes a new seal and all three sweeps re-run. Work in your own build dir.
+
+THE SEAL YOU ARE SWEEPING (name both hashes in your RETURN):
+- stage/ship-install sha256 c89d3f04fd51cbd8465a0ff65046ecf096d5a1b3f04a82b257819ea2f140ef67
+- stage/install_root.sh sha256 e8bab18f54cbda1961f2ddf868c2b927d12ba8fd9273af5b5f8c58b4bc6dcb5d
+Verify the hashes yourself first; if either differs, STOP and report.
+
+YOUR GATE: MEGA — the wide net. Beyond the re-check's line-by-line scope:
+1. Re-run the full 048 suite independently; then write and run your OWN additional cases in areas the harness under-covers: concurrent installs against the lock, oversized/boundary sizes (exactly 16 MiB, 500/501 files, 64 MiB total), report-header games beyond the listed tests, seal/manifest mismatch combinations, rollback under compound failures (failure during backup AND during rename), and the example package end-to-end.
+2. Differential: run the 045 harness against the 048 file and the 048 harness against the 045 file; report whether the differences are exactly the fix list and nothing else.
+3. THE F9 QUESTION, with desk evidence: 048 made the secret globs apply to EVERY path component, fail-closed on directory names. The desk censused all 32,058 existing path components under /home/orca-gla/orca against the globs. Only matches: orca.env, status_post/status_post.env, and three webhook-named files (euro-goalie-feed/alert_webhook.json, euro-goalie-feed/install/install_alert_webhook.py, status_webhook.txt) — all intended denials — plus __pycache__ (a pre-existing deny). NO false-positive directory or ordinary code file trips the rule today. One friction: install_alert_webhook.py is a code file that can now never ship via ship-install. Judge: is F9 as built acceptable for this tree? Stamp your answer as a finding with reasoning.
+4. Judge the residuals 048 declared (§3 of its RETURN): the drain-to-restore signal race, a stalled source holding the lock, REPLACE vs a non-ship-install writer, os.link filesystem dependence. Confirm, upgrade, or downgrade each with reasoning.
+
+RETURN.md must state: the two hashes you swept; `verdict: PASS` or `verdict: FAIL` on its own line; findings stamped ACTUAL/MARGINAL/THEORETICAL; your own test counts; and your F9 judgment. PASS means no ACTUAL findings.
