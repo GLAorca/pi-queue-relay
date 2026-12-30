@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. Ryan has RULED a standing policy for the sweep process and ordered it written into the process you work under, so it governs every future sweep and fix job without depending on any single brief repeating it. THIS job: write the policy into the Pi-side process record. Documentation only — no code changes, no installs. Work in your build dir.
+
+THE POLICY (Ryan, 2026-12-30, verbatim intent):
+- Fixes run AUTOMATICALLY, but only for real problems. A finding stamped ACTUAL (natural reach + material consequence) gets its fix without waiting for a tap: fix to the same brief, re-seal, and ALL THREE sweeps (re-check, MEGA, hostile) re-run on the new seal.
+- Every finding is stamped at discovery with its class (ACTUAL / MARGINAL / THEORETICAL / RULED-ACCEPTED) AND its origin (ORIGINAL / FIX-BORN).
+- If a finding is FIX-BORN, recalibrate BEFORE fixing: the recalibration runs automatically; if it clears the finding, work resumes quietly (quiet-form); if it produces rulings, those go to Ryan and the affected fixes wait for his word. Fix only what the recalibration confirms.
+- MARGINAL and THEORETICAL findings are never auto-fixed. They are named in the register with their reasoning and carried; they fold into a fix round only when a seal reopens for an ACTUAL, and only when the sweep that found the ACTUAL ties them to it.
+- A fix that changes scope (not just correctness) is not automatic — it goes to Ryan.
+- Installs are NEVER automatic: every install waits for Ryan's tap on the exact package/manifest hash, after all three sweeps PASS on the final seal.
+
+DELIVERABLE:
+1. Write the policy as a durable process document in the location future Pi jobs will actually read — your supervisor/process area (e.g. /home/claude/supervisor/SWEEP_PROCESS_POLICY.md). If a better home exists in the process files you maintain, use it and say where.
+2. Add a short pointer to it in the format/process documentation a future build or sweep job reads first (the FORMAT2.md lineage) — a staged copy is fine; do not modify any sealed stage/ directory.
+3. RETURN.md states: where the policy now lives (paths), the policy text VERBATIM as written (the desk mirrors it into the desk-side standard from your RETURN), and anything in the policy you could not make self-enforcing, named plainly.
