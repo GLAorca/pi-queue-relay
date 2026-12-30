@@ -1,0 +1,13 @@
+You are Claude on the Pi, launched by the claude-supervisor. MEGA sweep of the 067 Sonar saves-to-sandbox seal. Read builds/067_sonar_saves_redo2/RETURN.md first, and the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md.
+
+TARGET: /home/claude/builds/067_sonar_saves_redo2/stage/package (files/ + SEAL.json). SEAL.json sha256 must be bb0f95808edf290595694a5e3748f94291105d5bdbeb80bd2c78e7d919a569b9 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+DO (build your own harness; do not rely on 067's):
+- Differential testing: run the capture path on base vs sealed payload across your own scenario matrix (qualifying HIGH, volume-flag, no-qualify, no price, card failure, duplicate confirmation, superseding post, sonar_posting OFF, sandbox switch OFF, routes.json missing/corrupt/wrong-shaped, POST raising/failing/in-doubt, module import broken, repeat capture). Capture output, bet rows, day state, alerts and chat lines must be identical except the sandbox posts themselves; sandbox posts must equal the chat lines exactly and go only to routes.plays.
+- Concurrency: parallel captures racing the same play must produce exactly one sandbox POST (claim-file semantics under real process parallelism, not threads alone).
+- Failure injection: unwritable claim store, hanging POST, 429 twice, 5xx, DNS failure — the capture must complete normally in every case, with the claim kept or freed as designed.
+- Switch behaviour: default ON, corrupt switches file → SAFE set (sandbox OFF), a set under the OLD code reading a file that contains the new key (F67-1's skew case) — characterize exactly what happens.
+- Latency: measure the worst-case added time per HIGH play from the synchronous POST (F67-3) and judge the stamp.
+- Confirm or re-stamp RC-1, F67-1..F67-4 with your own evidence. Any new finding: stamp class + origin at discovery per the sweep process policy. Fix-born findings get recalibrated in your RETURN (quiet-form if they clear).
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 mega report saved at builds/079_sweep_mega_067/sweeps/mega.md following FORMAT2.md's header format exactly (package 067_sonar_saves_redo2, this seal's sha256, your job id). Sandbox only — modify nothing staged or live.
