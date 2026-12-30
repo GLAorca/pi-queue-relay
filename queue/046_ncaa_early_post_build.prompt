@@ -1,0 +1,21 @@
+You are Claude on the Pi, launched by the claude-supervisor. BUILD job: NCAA v3 early sandbox posting. This is a ruled item (Ryan's directive Dec 29 20:53 PT) and he has ordered his prior rulings executed first. Work in your build dir. Build + full sweeps + stage ONLY — install is a separate tap; do not install anything.
+
+USER'S WORDS: "make it so that the model posts the bet to the sand box as soon as they get posted to bovada."
+
+WHAT EXISTS TODAY (verified on the Pi Dec 29)
+- ncaa-v3-scan.timer runs every 15 min and fetches the FULL Bovada coupon (games listed days ahead — currently through Jan 2).
+- Slates/fairs are built game-day only: ncaa_v3_model.py runs 05:00 PT (+11:00 PT refresh) for today's date. The model accepts --date for any date; ratings come only from the finals store (no lineups/goalies/injuries/weather anywhere in the model).
+- The lane pass evaluates fairs for today/yesterday PT only.
+- The early-price shadow (ncaa_v3_early.py, ruled 2026-12-17) already computes, for matched slate games, the FIRST captured price at which the D3 totals lane would have called, and locks that call in shadow_early_totals.jsonl. It can only start once a slate exists — game day.
+
+BUILD
+1. ADVANCE SLATES: when a scan pass sees a Bovada NCAA men's event whose PT date has no slate yet (bounded: up to 7 days ahead), build that date's slate + fairs at first sighting (ncaa_v3_model --date D; schedule source must be the same date-verified path — RECON whether fetch_scoreboard_for_date works for future dates; if CHN future pages fail their date assertion, STOP and report, do not invent a schedule source).
+2. EARLY CALL + SANDBOX POST: on each scan pass, evaluate the D3 totals decision (same gate as the live lane, counting window included) for advance-slate games against captured Bovada prices. The FIRST time a game calls, post the one-line play to the SANDBOX (tb_system routes.json plays route, read Pi-side at runtime; value never in desk files/logs/returns) and lock the call in the early ledger exactly as the shadow does today. Dedupe by game+line: a locked call never re-posts, never re-prices. Record the rating snapshot date per call in the ledger (the frozen-ratings caveat biases the early-vs-game-day comparison otherwise).
+3. Game-day behavior UNCHANGED: the 05:00 PT model run still rebuilds the slate with fresh finals for the live lane; the live totals lane posts on its normal channel as today. The early sandbox call is a separate, earlier record (graded in the early shadow ledger, as today).
+4. Switches/limits: own posting switch, default ON to sandbox (user directive; sandbox only — no path to the live channel in this build). Staking OFF, untouched. ML lane OUT of scope (shadow as today).
+5. Failure modes: a game whose fair can't be built posts nothing and logs why; a Bovada game that disappears/re-times updates first_seen as today, no post on a retimed start until the slate confirms the new start; posting failure never blocks the scan or the live lane (fail-soft, journaled).
+6. HOST MEMORY RULE: all test suites run DETACHED via the safe_run.sh pattern (oom_score_adj=1000 on test processes, flock-serialized, one suite at a time).
+
+GATES (hard rule, Ryan Dec 30): full sweep package on the FINAL seal — re-check + MEGA + hostile (this is a posting surface) — before the package is presented. Findings stamped ACTUAL/MARGINAL/THEORETICAL at discovery; fix briefs ACTUAL only. Stage the package in ship-install format (package/ with MANIFEST.json + files/) even though the sweep-gate format work is in flight; note in the RETURN which format you staged.
+
+RETURN with: the recon answer on future-date schedule sourcing; how many currently-listed future games (through Jan 2) would have slates under the new rule; the first-sighting-to-post latency the 15-min cadence implies; the final seal hash; gate verdicts; and your recommendation.
