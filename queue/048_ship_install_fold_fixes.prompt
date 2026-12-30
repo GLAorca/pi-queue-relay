@@ -1,0 +1,21 @@
+You are Claude on the Pi, launched by the claude-supervisor. Ryan has RULED: fold the 043 v2 fix list into the 045 format-2 ship-install, then the rebuilt version gets all three sweeps. THIS job is the fold-in rebuild only — the sweeps are separate jobs after yours, run by other sessions. Work in your build dir. Stage, do not install.
+
+BASE: your 045 staged files (builds/045_ship_install_sweep_gate/stage/ship-install sha 89086d60… and install_root.sh b68a1da2…). Verify those hashes before building on them; if they differ, STOP and report.
+
+FOLD IN (from the 043 retro sweep findings register; full text in builds/043_retro_sweep_ship_install/RETURN.md §5/§6):
+- F1: re.fullmatch (or \Z anchors) everywhere the $-anchor accepts a trailing newline (dest components, job dir, package name, expected sha, mode).
+- F3: drop the computed sha from the manifest-mismatch refusal message (keep "manifest sha256 mismatch" without the got value). NOTE: 045 §2 said the existing message was left unchanged — Ryan's ruling folds F3 in, so change it, in both format paths that remain reachable.
+- F4: take the flock before load_package/plan for real installs; install NEW files via os.link(tmp, base) then unlink the temp, so a file appearing at a NEW dest fails instead of being silently overwritten without backup.
+- F5: block SIGTERM/SIGHUP/SIGQUIT/SIGPIPE during install() (signal.pthread_sigmask or map to exceptions) so rollback always runs.
+- F6: post-install output best-effort (catch OSError around out()/flush) so a broken stdout keeps rc 0 after a successful install.
+- F7: rollback rmdir made fd-relative (parent fd + dir_fd=).
+- F9: secret globs applied to EVERY path component, not just the basename; add *.bak variants of denied names.
+- F10: catch RecursionError as a refusal (or make scan_tree iterative).
+- F2/X1 are already closed for format 2 by 045's strict parsing — verify they stay closed; do not regress.
+- F8 (backup read cap / pruning): 043 stamped it THEORETICAL. Include the cheap half only if it does not complicate the change: refuse to REPLACE a dest larger than MAX_FILE_BYTES in plan(). If it complicates, leave it out and say so in the RETURN. No backup pruning in this job.
+
+RULES
+- Everything else about the installer stays unchanged: the format-2 sweep gate exactly as 045 built it, the one-root allowlist, in-memory verify, O_NOFOLLOW, temp-then-rename, backups, rollback, refusal semantics.
+- Extend the 045 test harness: all 157 checks must pass, plus new tests proving each folded fix (a trailing-newline dest now refuses; a NEW-dest race fails instead of overwriting; SIGTERM mid-install rolls back; the mismatch message contains no sha; a secrets/ directory dest refuses; deep-JSON refuses cleanly with rc 1 and no traceback).
+- Stage the new ship-install + install_root.sh (updated to pin the NEW staged hash and refuse unless the live file is still 42ef91a8…6f390) in your stage/.
+- RETURN.md must state: the new staged sha256 for ship-install and install_root.sh (these become the seal the three sweeps name), the test count, per-fix what changed, anything you left out and why, and your recommendation. State plainly that this staged version may only be applied after re-check + MEGA + hostile all PASS on these exact hashes.
