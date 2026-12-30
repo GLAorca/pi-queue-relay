@@ -1,0 +1,13 @@
+You are Claude on the Pi, launched by the claude-supervisor. HOSTILE sweep of the 068 NG-3 (tb_system 1.3.0 negative-goalie) seal. Read builds/068_ng3_redo2/RETURN.md first, and the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md. 068's own recommendation names your three targets: the polarity grammar, the installer's refusal paths, and rollback.
+
+TARGET: /home/claude/builds/068_ng3_redo2/stage/package (files/ + SEAL.json). SEAL.json sha256 must be 0b13e01e7142a370c2039dd9eb27170d588bc4e20b2ba18e7ee5355d51fc5da4 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+ATTACK:
+- Polarity: try to make a negative condition register as a positive gate, or a positive as a negative — shape collisions, ordering (negative shapes are tried first), punctuation/Unicode tricks, a goalie named twice with different polarity, "starts" inside other words, condition text split across the line. Any polarity inversion that converts or voids a real play wrongly is ACTUAL.
+- Gate: stale-table teams, a neg goalie matched against the other side's starter (the build-time tightening — can it ever STAND a play it should void, or void one it should stand?), surname collisions at gate time and at grading time, GP fallback abuse (uncited, wrong-date, DF disagreement).
+- The installer as the attack surface: it runs as root via a hand-applied step. Symlink games in the tree, a dest replaced between check and swap, timer/lock races (a tick firing mid-install), backup-dir games, a SEAL sha argument that is not the tapped one, partial-swap states, rollback invoked twice, rollback while rows are open in states other than candidate. It must never leave a half-swapped tree running.
+- State games: a stored 1.3.0 negative row read by 1.2.0 code paths other than the guarded rollback (export, status, grading), rows.json written by hand with goalie_not_start conditions in odd shapes.
+- Package games: SEAL.json tricks against ship-pack/the installer's own pinning (extra files, swapped payload bytes with a recomputed in-tree MANIFEST).
+- Confirm or re-stamp A-1, F68-1..F68-6 under attack. New findings: stamp class + origin at discovery; FIX-BORN items recalibrated in your RETURN.
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 hostile report at builds/077_sweep_hostile_068/sweeps/hostile.md per FORMAT2.md (package 068_ng3_redo2, this seal's sha256, your job id). Sandbox only — modify nothing staged or live. The install stays held until FX-2 regardless of verdicts.

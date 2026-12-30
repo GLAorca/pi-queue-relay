@@ -1,0 +1,12 @@
+You are Claude on the Pi, launched by the claude-supervisor. MEGA sweep of the 068 NG-3 (tb_system 1.3.0 negative-goalie) seal. Read builds/068_ng3_redo2/RETURN.md first, and the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md.
+
+TARGET: /home/claude/builds/068_ng3_redo2/stage/package (files/ + SEAL.json). SEAL.json sha256 must be 0b13e01e7142a370c2039dd9eb27170d588bc4e20b2ba18e7ee5355d51fc5da4 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+DO (your own harness, not 068's):
+- Grammar matrix: every negative shape in the brief, every positive shape from 1.2.0, and adversarial mixes — both polarities on one line, negative text in spoken-style posts, conditionals with commas/parentheses, surnames shared by two goalies, a negative naming the other team's goalie, a negative on a totals line vs a moneyline line. Positive-only rows must come out byte-identical to 1.2.0; no negative may ever parse as a positive gate.
+- Gate matrix through decide(): named goalie confirmed / different goalie confirmed / projected / likely / expected / day-before stamp / GP cited-other / GP cited-named / GP uncited / GP-vs-DF disagreement / fetch failure — for neg rows: VOID, STANDS, HELD exactly as specified; for positive rows: unchanged 1.2.0 behaviour.
+- End-to-end on fixture items: registration, conversion in shadow, the sandbox post line, counters (nhl_tot_u only), grading (W if the named goalie sat, V if he started), the play_posts switch respected, no re-processing of already-populated live items.
+- Installer on a scratch tree (non-root copy, stubbed systemctl/runuser as 068 did): wrong seal, base drift, tampered payload, reinstall, failure injected after the swap, rollback with and without an open NOT-starting row. Every refusal must change nothing; rollback must restore 1.2.0 byte-for-byte.
+- Confirm or re-stamp A-1, F68-1..F68-6 with your own evidence. New findings: stamp class + origin at discovery; FIX-BORN items recalibrated in your RETURN (quiet-form if they clear).
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 mega report at builds/076_sweep_mega_068/sweeps/mega.md per FORMAT2.md (package 068_ng3_redo2, this seal's sha256, your job id). Sandbox only — modify nothing staged or live. The install stays held until FX-2 regardless of verdicts.
