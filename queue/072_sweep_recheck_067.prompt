@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. RE-CHECK sweep of the 067 Sonar saves-to-sandbox seal. Read builds/067_sonar_saves_redo2/RETURN.md first, and the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md.
+
+TARGET: /home/claude/builds/067_sonar_saves_redo2/stage/package (files/ + SEAL.json). SEAL.json sha256 must be bb0f95808edf290595694a5e3748f94291105d5bdbeb80bd2c78e7d919a569b9 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+DO:
+- Verify every payload file's sha256 against SEAL.json, and the SEAL's dest paths/modes against the live ship-install's own parser (load /usr/local/sbin/ship-install read-only; use its parse_seal/check_dest logic the way 067 did).
+- Verify the base hashes in 067's base/BASE.sha256 against the CURRENT live tree (/home/orca-gla/orca/euro-goalie-feed/code/...): report any drift since the seal was built (~11:20 PT Dec 30). Drift does not fail this sweep by itself, but name it plainly — it decides whether the seal can be installed at all.
+- Read the full diff (stage/CHANGES.diff) against the live base files and confirm it is confined to the brief: sandbox_plays.py (new), the sandbox_plays switch in switches.py, the three nhl_goalie.py edits + guarded import. Nothing else.
+- Re-run 067's own tests (31) and the lane wiring test (14) against the sealed payload bytes, in a sandbox copy. Report counts you observed, not counts 067 claimed.
+- Confirm by reading the code: the sandbox post fires on exactly the chat-line trigger with the identical string; dedupe key and claim semantics as described (claim before POST, definite failure frees, in-doubt keeps); the module never raises into the capture; no webhook value or URL appears anywhere in the payload, tests, or logs.
+- Check the findings stamps: RC-1 (MARGINAL, carried — is the runbook's restart + post-restart proof adequate as written?), F67-1 MARGINAL, F67-2 THEORETICAL, F67-3 MARGINAL, F67-4 THEORETICAL. Confirm or re-stamp each with reasoning. Any new finding: stamp class + origin at discovery per the sweep process policy.
+- Q-1/Q-2 in 067's RETURN are interpretation questions for Ryan, not defects — do not rule on them; note whether the code matches what the RETURN says it does.
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 recheck report saved at builds/072_sweep_recheck_067/sweeps/recheck.md following FORMAT2.md's header format exactly (package 067_sonar_saves_redo2, this seal's sha256, your job id). Sandbox only — modify nothing staged or live.
