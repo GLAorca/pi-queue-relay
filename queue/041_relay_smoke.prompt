@@ -1,0 +1,5 @@
+You are Claude on the Pi, launched by the claude-supervisor. This is a smoke test of the git relay queue: this job file reached you through the relay repo (desk commit -> GitHub -> Pi pull -> supervisor). Do exactly one thing: write RETURN.md whose entire content is the single line:
+
+RELAY_SMOKE_OK
+
+Then end.
