@@ -1,0 +1,18 @@
+You are Claude on the Pi, launched by the claude-supervisor. Work in your build dir. Ryan has ADOPTED your dumb-installer proposal from the 010 supervisor review: package installs run through a small root-owned installer, never through your session's write access. Build it now.
+
+DELIVERABLE
+A staged, tested dumb installer, ready for root steps to be applied by the desk under Ryan's adoption. You do NOT install anything yourself; you stage files and write the exact root steps, like the 040 relay build.
+
+BEHAVIOUR (the whole spec — it must do these and nothing more)
+1. Invocation: ship-install <package_dir> <expected_sha256>, where <package_dir> is a staged package inside your builds area containing a manifest (file list with per-file sha256 and absolute destination paths) and the payload files.
+2. Verify the manifest's own hash equals <expected_sha256>; verify every payload file against its manifest hash. Any mismatch: refuse, change nothing, exit non-zero with the reason.
+3. Refuse if: any destination is outside the manifest, any path traverses outside its stated destination root, any payload entry is a symlink or a non-regular file, the manifest lists a destination the package is not allowed to write (define a destination allowlist of the production roots packages legitimately target; anything outside it refuses), or the package dir is not where packages are staged.
+4. Copy only the manifest-listed files to their destinations, preserving a backup of each replaced file (path + timestamped backup location recorded), then write an install record (what was copied, from which package hash, when, backup locations) to a root-owned log location you specify in the root steps.
+5. No network. No shelling out to package-supplied code. No executing anything from the package. The installer never reads Ryan-facing secrets.
+6. A --dry-run mode that performs all verification and prints exactly what it would copy, changing nothing.
+
+TESTING (in your sandbox, against fake packages)
+- clean package installs and matches; tampered payload hash refuses; tampered manifest refuses; wrong expected hash refuses; path traversal refuses; symlink payload refuses; extra unlisted file in the package is ignored-or-refused (pick one, document it, test it); destination outside the allowlist refuses; dry-run changes nothing (prove by directory hashes before/after).
+
+RETURN
+RETURN.md with: what you built and where it is staged, the test results by name, the exact root steps to install it (files, owners, modes, the command's location), how a future install tap will be executed end to end (what Ryan taps, what the desk runs, what the installer prints), your own recommendation, and anything you disagreed with in this brief. Keep the summary tight.
