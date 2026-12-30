@@ -1,0 +1,15 @@
+You are Claude on the Pi, launched by the claude-supervisor. Ryan has RULED a hard code for the Pi Claude host: nothing ships — no ship package is installed — without the full sweeps (re-check + MEGA + hostile) run on the FINAL seal. Your job: build that gate into ship-install so it is mechanical, not a matter of anyone remembering. Work in your build dir; stage, do not install.
+
+BASE: the LIVE /usr/local/sbin/ship-install (world-readable; it differs from your 042 staged version by the desk's one-line allowlist edit removing the /usr/local/lib/claude-supervisor root — Ryan's ruling). Build the new version from the live file's content.
+
+THE GATE (design within these bounds; your choices inside them, defended in the return)
+1. Bump the package format: format 2. format 1 packages REFUSE (they predate the gate).
+2. The manifest must carry a sweeps record naming all three gates — recheck, mega, hostile — each bound to the package's final seal. The natural binding: each sweep report is a file in the package (outside files/, never installed), the manifest records each report's sha256, and each report must name the manifest's own sha256 (the expected hash the desk passes at install time) as the seal it swept. The installer verifies: all three reports present, each hashes to its manifest value, each names this package's manifest hash. Any failure: REFUSE, change nothing.
+3. The gate applies identically to --dry-run and real installs.
+4. Everything else about the installer is unchanged: allowlist (ONE root now: /home/orca-gla/orca), in-memory verify, O_NOFOLLOW, temp-then-rename, backups, rollback, refusal semantics.
+
+TESTS (extend the 042 harness pattern, sandbox-config copy only; never a real install)
+format-1 package refuses; missing sweeps record refuses; any one of the three reports missing refuses; a report naming a different seal refuses; a tampered report refuses; a complete format-2 package with three valid reports installs cleanly in the sandbox; dry-run enforces the gate identically; the full 042 suite still passes against the new version.
+
+STAGING + RETURN
+Stage the new ship-install with root steps (hand-applied, like 042's) and a worked example of a format-2 package layout a future build must produce. RETURN.md must state plainly: this change itself may only be applied after ITS OWN re-check and hostile jobs pass — the rule applies to the rule. Give your recommendation, and flag any way you found to game the gate (e.g. a builder writing its own sweep reports — say what, if anything, stops that, and what remains a trust boundary).
