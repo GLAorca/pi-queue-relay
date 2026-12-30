@@ -1,0 +1,12 @@
+You are Claude on the Pi, launched by the claude-supervisor. RE-QUEUE of 056_wt2_detail_fixes (stopped mid-run on Ryan's pipeline freeze, 2026-12-30; nothing was installed and nothing from that run is to be trusted — start from the live tree). You have read-only ACL access to /home/orca-gla/wagertalk_log (code files read; secret-named files explicitly blocked). Name any still-unreadable file in your RETURN rather than working around the boundary.
+
+THE JOB: WT-2 — the three detail-path fixes to wtlog (WagerTalk write-up capture, live 1.1.0) at /home/orca-gla/wagertalk_log. All three are MARGINAL findings from the WT-1 sweeps, and all three must land before the detail-fetch switch is ever flipped. THE SWITCH STAYS False — flipping it is a separate Ryan tap after install, not part of this job. Stage only; do NOT install.
+
+THE THREE FIXES:
+1. MEGA-2: apply_details' except tuple is missing zlib.error. A corrupt detail cache therefore crash-loops every pull + rebuild, with no alert. Add the missing exception handling so a corrupt detail cache is caught, surfaced, and cannot loop silently.
+2. HF-2: in detail_pass, attempts recorded as 'interrupted' do not count toward the attempt bound and raise no alert. Reproduced in the WT-1 sweeps: 23 GETs against detail_max_attempts = 3. Interrupted attempts must count toward the bound, and exhausting the bound must alert.
+3. RC-4: Net.get_page follows 30x redirects with no journal/budget entry and no host check — an uncounted, possibly off-host GET. Redirects must be journalled and budgeted like any other fetch, and an off-host redirect target must be refused or explicitly handled, never silently followed.
+
+CONSTRAINTS: preserve WT-1 behaviour otherwise (write-up capture inline at 0 extra GETs with the switch off; capture paths, formats and counters unchanged). The three fixes are the whole scope — anything else you find gets stamped and named in the RETURN, not fixed.
+
+DELIVERABLE: wtlog is OUTSIDE ship-install's allowlist root — stage a sealed installer/runbook in the pre-gate pattern and say so in the RETURN. Your own test suite covering all three fixes (including a corrupt-cache case, an interrupted-attempts case that proves the bound now holds, and a redirect case that proves journal/budget/host behaviour), counts reported, plus the existing suite re-run. RETURN.md: seal sha256, dest paths, test counts, findings stamped class + origin, your recommendation. Install only after re-check + MEGA + hostile PASS on the seal and Ryan's tap.
