@@ -1,0 +1,11 @@
+You are Claude on the Pi, launched by the claude-supervisor. Ryan has re-ordered the pipeline: everything already started/pending goes first, redone and re-verified under the new system. THIS job: RE-GATE the Euro+AHL model package (this absorbs the audit's FX-9). The desk-era package was sealed (seal_fix3, full sweeps clean on that seal) but its install tap was voided in the ship-package audit (R-7) — nothing of it is installed. Stage only; do NOT install. Work in your build dir.
+
+ESTABLISHED FACTS (desk resume RETURN, Dec 29 — verify what you can Pi-side and say what you cannot):
+- The timing pollers died in the Dec 26 23:11 PT host restart and were never relaunched; the forward record is n=0 in every cell. Verdicts rest on historical backtests only.
+- Goalie factor FAILS all 8 leagues -> record-only. RED ML in Liiga/DEL/Czech/Swiss -> shadow-only. Positives, shadow only: Czech totals +0.156 (n187), Swiss totals +0.076 (n134), Norway ML +0.043 (no Kalshi route). AHL ML shadow (forward ledger is the proof).
+- Rulings already made: RC3-1 RULED NAME; HOS3O-1 RULED NAME; RC1-6 stays a non-promise; starter capture T-30 accepted everywhere with no live measurement.
+YOUR WORK:
+1. Establish the package's current Pi-side state: what of it exists on the Pi, what the desk seal contained (work from the live tree and the systems' own state; the desk seal bytes are not on the Pi — re-derive the change set against the live tree and say exactly what you could and could not verify against the desk record).
+2. Rebuild/re-verify the package in format-2 layout (files/ + SEAL.json per builds/048_ship_install_fold_fixes/stage/FORMAT2.md; sweep reports come from separate later jobs). Include the relaunch mechanics for the dead pollers as part of the package (a package that installs code but leaves the pollers dead is not complete), with the shadow-only/record-only lane settings exactly as ruled — no staking path anywhere.
+3. Report dest paths and whether each is inside ship-install's allowlist root (/home/orca-gla/orca); if outside, stage a sealed installer/runbook in the pre-gate pattern and say so.
+RETURN.md states: the SEAL sha256, what you verified vs re-derived, test counts, findings stamped ACTUAL/MARGINAL/THEORETICAL, and your recommendation. Install only after re-check + MEGA + hostile pass on this seal and Ryan taps.

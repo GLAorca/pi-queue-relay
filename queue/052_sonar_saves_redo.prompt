@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. Ryan has re-ordered the pipeline: everything already started/pending goes first, redone and re-verified under the new system (Pi-hosted builds, format-2 packages, three separate sweep jobs on the final seal, installs only via the gated path on Ryan's tap). THIS job: REDO the Sonar saves-to-sandbox build on the Pi. A desk-era build exists (sealed f69205f3, re-check clean) but its files never reached the Pi and its MEGA never finished — you are rebuilding it here against the live tree, not copying it. Stage only; do NOT install. Work in your build dir.
+
+WHAT IT IS: when the Sonar goalie-saves lane fires a card for a qualifying Under call, the same play also posts to the SANDBOX Discord channel, so saves plays appear in sandbox alongside the chat card.
+Requirements (from the ruled desk brief, verbatim intent):
+- Same trigger as the card fire — the post happens exactly when a card fires, never otherwise.
+- The existing chat-line format, verbatim — do not redesign the line.
+- Its own switch, default ON to sandbox only. Paper only, no staking, no formal channel.
+- The sandbox webhook is read Pi-side at runtime from tb_system's routes.json (routes for the sandbox/posts channel). The webhook VALUE must never appear in your files, logs, RETURN, or the package.
+- Dedupe keyed game+goalie+line: a re-fire of the same call never double-posts.
+- Fail-soft: a failed sandbox post never affects the card, the gate, or the ledger.
+- RC-1 (from the desk re-check, MARGINAL): the running goalied keeps the old switches.py in memory — your staged install runbook MUST include a goalied restart step with a post-restart proof, or state how the new code takes effect without one.
+Base your work on the LIVE tree (/home/orca-gla/orca/euro-goalie-feed/code/) read Pi-side. Preserve every current behaviour of the saves lane (gate high_v2: Unders only, Bovada line >= 24.5, line - calibrated projection >= 2.5, Confirmed starter, captured Under price) — this change adds a posting path, nothing else.
+
+DELIVERABLE: a format-2 package staged in your stage/package/ (files/ + SEAL.json per the format in builds/048_ship_install_fold_fixes/stage/FORMAT2.md; the sweeps/ reports and MANIFEST.json come later, from separate sweep jobs — do not write sweep reports yourself). Run your own full test suite and the lane's existing tests; report counts. RETURN.md states: what you built, the SEAL.json sha256, every file's dest path, whether each dest is inside ship-install's allowlist root (/home/orca-gla/orca) — if any dest is outside it, say so plainly and stage a sealed installer/runbook instead — test counts, open findings stamped ACTUAL/MARGINAL/THEORETICAL, and your recommendation. State that install happens only after re-check + MEGA + hostile pass on this seal and Ryan taps.
