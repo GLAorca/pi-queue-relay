@@ -1,0 +1,11 @@
+You are Claude on the Pi, launched by the claude-supervisor. FINALIZE the ship package for 067_sonar_saves_redo2. All three sweeps PASSED on seal bb0f95808edf290595694a5e3748f94291105d5bdbeb80bd2c78e7d919a569b9: 078 re-check PASS, 079 MEGA PASS (report sha256 f841f1016942a9d04aab3c55b4c2f247b277a53878dab0977f96133a5acb4980), 080 hostile PASS (report sha256 f988fe050dd0e6a3a91018db0a87dde0293b6aeb73196e48eae9982c7f79671e). No ACTUAL is open on this seal.
+
+Steps:
+1. Verify the seal: builds/067_sonar_saves_redo2/stage/package/SEAL.json sha256 is still bb0f9580… and the three payload hashes still equal it. If anything differs, STOP and report — do not finalize a drifted seal.
+2. Move builds/067_sonar_saves_redo2/stage/package to builds/067_sonar_saves_redo2/package (ship-install takes the package only at that path).
+3. Place the three sweep reports into package/sweeps/: recheck.md from builds/078_sweep_recheck_067/sweeps/, mega.md from builds/079_sweep_mega_067/sweeps/, hostile.md from builds/080_sweep_hostile_067/sweeps/. Verify each placed file's sha256 against what its sweep RETURN stated (078's RETURN states its recheck report sha — read it; 079/080 shas are above).
+4. Build MANIFEST.json with ship-pack finalize, per FORMAT2.md. Report the MANIFEST.json sha256 — that is the hash Ryan taps.
+5. Runbook fix (M79-1 from 079, procedure only, the runbook is OUTSIDE the seal): in builds/067_sonar_saves_redo2/stage/RUNBOOK.md, swap the rollback order so the sandbox_plays key is stripped (old R.2) BEFORE the old code is restored (old R.1). 080's F67-1 note is why: the rolled-back code's on-screen remedy (goalie_ctl.py reset) would flip the gate and sonar_posting; stripping the key first while the new code is still installed avoids that path entirely. Do not touch anything inside the seal to do this.
+6. Do NOT run ship-install (the desk runs the dry-run as root) and do NOT install anything.
+
+RETURN.md: seal re-verified (yes/no + hashes), the three placed report sha256s, the MANIFEST.json sha256 in full, the runbook edit confirmed, and anything that did not match expectations.
