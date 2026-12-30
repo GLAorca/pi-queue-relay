@@ -1,0 +1,16 @@
+You are Claude on the Pi, launched by the claude-supervisor. This is a RETRO SWEEP of the dumb installer you built in job 042, which is now INSTALLED and live. A fresh-eyes gate that should have run before install; Ryan has ordered it run now. Work in your build dir.
+
+TARGETS
+1. The installed /usr/local/sbin/ship-install (root:root 0755, world-readable). NOTE: after install, the desk removed the /usr/local/lib/claude-supervisor root from ALLOWED_ROOTS under Ryan's ruling — the live file differs from your staged a655add7 version by exactly that one removed line. Verify that claim byte-for-byte (diff the live file against builds/042_dumb_installer/stage/ship-install) and report any other difference as a finding.
+2. The installed sudoers entry /etc/sudoers.d/ship-install and the state dirs /var/log/ship-install and /var/lib/ship-install (perms and ownership as installed).
+
+WHAT TO RUN
+A. RE-CHECK: read the installer line by line against its spec — reads the package once into memory with O_NOFOLLOW, verifies manifest + payload hashes against those bytes, installs only from those bytes, temp-file-then-rename per file, backups before replace, full rollback on any failure, refusals change nothing (including no log line), destination allowlist enforced with owner from the allowlist only, secret-named destinations refused, no network/subprocess/exec of package content. Confirm or refute each property from the code, with line references.
+B. HOSTILE: try to defeat it. Run attacks only against a sandbox-config copy (the 042 harness pattern) and only --dry-run against the real binary; NEVER run a real install and NEVER modify the installed file or any production path. Attack classes: destination-side races (symlink swapped in at dest or its parent between verify and rename — does installing from memory actually close this?), backup-dir abuse, manifest edge cases (duplicate dests, case/unicode tricks, empty files list, oversized counts, mode edge cases, CRLF/whitespace in paths), log injection via crafted file names, package-dir games not covered in 042, argument games (extra args, flags after operands, --dry-run placement), and the sudoers scope itself (orca-gla may run the installer as root with any arguments — assess what that does and does not allow).
+
+RULES
+- Stamp every finding ACTUAL / MARGINAL / THEORETICAL at discovery, per the actual-problem test: ACTUAL only with natural reach + material consequence. Keep a name register of everything stamped below ACTUAL.
+- Read-only toward production. If an attack needs a real install to prove, say so and stamp accordingly — do not run it.
+
+RETURN
+RETURN.md with: the byte-diff verdict on the desk's allowlist edit; re-check results property by property; hostile results by attack; the findings register with stamps; and your recommendation — leave installed as-is, or pull it, or a fix list — stated as your own.
