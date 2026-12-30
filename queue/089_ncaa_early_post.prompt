@@ -1,0 +1,25 @@
+WORKFLOW: build
+TAP: ship-install
+---
+You are Claude on the Pi, launched by the claude-supervisor. This is a WORKFLOW build: the workflow runner will sweep your seal (re-check, MEGA, hostile), auto-generate fix rounds for ACTUAL findings, and stage the install tap. Build and seal only — install nothing.
+
+BUILD: NCAA v3 early sandbox posting (Ryan's directive, Dec 29: "make it so that the model posts the bet to the sand box as soon as they get posted to bovada").
+
+What exists today (verified Dec 29): ncaa-v3-scan.timer runs every 15 min and fetches the full Bovada coupon (games listed days ahead). Slates/fairs are built game-day only (ncaa_v3_model.py at 05:00 + 11:00 PT, accepts --date). The lane pass evaluates today/yesterday only. The early-price shadow (ncaa_v3_early.py) computes the first captured price at which the D3 totals lane would have called, but only once a game-day slate exists.
+
+1. ADVANCE SLATES: when a scan pass sees a Bovada NCAA men's event whose PT date has no slate yet (bounded: up to 7 days ahead), build that date's slate + fairs at first sighting (ncaa_v3_model --date D). RECON GATE: the schedule source must be the same date-verified path — first prove whether fetch_scoreboard_for_date works for FUTURE dates; if CHN future pages fail their date assertion, STOP and report in the RETURN, do not invent a schedule source.
+2. EARLY CALL + SANDBOX POST: on each scan pass, evaluate the D3 totals decision (same gate as the live lane, counting window included) for advance-slate games against captured Bovada prices. The FIRST time a game calls, post the one-line play to the SANDBOX (tb_system routes.json plays route, read Pi-side at runtime by the posting process; the URL value never appears in files, logs or returns) and lock the call in the early ledger exactly as the shadow does today. Dedupe by game+line: a locked call never re-posts, never re-prices.
+3. Game-day behaviour UNCHANGED: the 05:00 PT model run still rebuilds the slate for the live lane; the live totals lane posts on its normal channel as today. The early sandbox call is a separate, earlier record, graded in the early shadow ledger as today.
+4. Switches/limits: own posting switch, default ON to sandbox (Ryan's directive; sandbox only — no path to the live channel in this build). Staking OFF, untouched. ML lane OUT of scope.
+5. Failure modes: a game whose fair can't be built posts nothing and logs why; a Bovada game that disappears or re-times updates first_seen as today, no post on a retimed start until the slate confirms the new start; posting failure never blocks the scan or the live lane (fail-soft, journaled — same pattern as the 067 saves->sandbox build).
+6. HOST MEMORY RULE (standing): all test suites run DETACHED via the safe_run.sh pattern (oom_score_adj=1000 on test processes, flock-serialized, one suite at a time).
+
+DESTS: NCAA v3 code/data live under /home/orca-gla/orca (inside the ship-install allowlist root) — verify every dest against the allowlist before sealing; name any dest outside it in the RETURN.
+
+SEAL: stage the package under builds/089_ncaa_early_post/stage/ with SEAL.json at its root (format-2: every installed file listed with sha256 + mode + dest), the payload files beside it, and a RUNBOOK.md (install steps incl. any service/timer restart as a separate named step, plus rollback). Your RETURN.md must report: the recon answer on future-date schedule sourcing, how many currently-listed future games would have slates under the new rule, the first-sighting-to-post latency the 15-min cadence implies, tests run, findings stamped class + origin, and your recommendation. End the RETURN with the seal block in exactly this form:
+
+WORKFLOW-SEAL 1
+package: ncaa_early_post
+seal_sha256: <sha256 of stage/SEAL.json>
+stage_dir: builds/089_ncaa_early_post/stage
+target: <one line per installed dest path>
