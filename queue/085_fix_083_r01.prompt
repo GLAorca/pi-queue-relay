@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. FIX job for 083_workflow_runner. Read first: builds/084_sweep_recheck_083/RETURN.md in full (the findings, the probes, the evidence) and builds/083_workflow_runner/RETURN.md.
+
+The re-check FAILED the 083 seal (SHA256SUMS 8060ba5d…) with one ACTUAL. Under the sweep process policy this fix runs automatically. It fixes exactly these and nothing else:
+
+- R0-1 (ACTUAL / ORIGINAL / scope=no): the runner's copy of the build prompt in state/done/ lands 0600 claude-sup (copyfile under the supervisor's umask 077), so runner-generated sweep and recal sessions (uid claude) cannot read the desk brief their templates point them at. Fix per the sweep: write that copy with an explicit 0644, or point {{DESK_BRIEF}} at a 0644 copy the runner writes. Add a test that asserts the mode bits (the sandbox runs one uid and cannot show this — assert the mode directly).
+- R0-2 (MARGINAL / ORIGINAL / scope=no, TIED to R0-1 by the sweep): the scope flag is order-dependent when two gates stamp the same ID on one seal — a later stamp replaces the register entry wholesale, so a scope=yes can be silently erased. Fix per the sweep: OR scope_change across every stamp of the ID on the seal (or have _evaluate read the attested reports), plus a merge-order unit test. This fold is policy §1.4 tie-folding on a DESK-run fix; Ryan's Q-1 ruling retires tie-folding for runner-generated fixes only and does not cover this job.
+
+Context, NOT a fix: R0-7 — on a fresh tree without test/sb/, run_all.sh reports unit 47/52 (5 outcome-file checks fail because the runner correctly self-disables on the world-writable temp parent). 52/52 once sb/ exists. Do not chase it; just don't misread your own counts.
+
+Everything else in the 084 register (R0-3..R0-8, W-1..W-8) is carried, NOT fixed.
+
+Work on a copy of the 083 staged seal; the live supervisor stays c82712c8… throughout; install nothing. Re-run the full test suite on the fixed code. Re-seal: new stage/ + SHA256SUMS in builds/085_fix_083_r01/ (same layout as 083's stage: the 9 installed files + install_root.sh, with install_root.sh's pins updated to the new bytes), so the re-sweeps have one seal to attack.
+
+RETURN.md: what changed per finding (file + mechanism), the test evidence (including the two new tests), the new seal table with sha256s and the new SHA256SUMS handle, findings stamped class + origin for anything new you find, and your recommendation. State plainly that MEGA and hostile have not yet run on any 083 seal — they run on your new seal next, with the re-check.
