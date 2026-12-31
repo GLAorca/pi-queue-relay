@@ -1,0 +1,7 @@
+You are Claude on the Pi, launched by the claude-supervisor. PLAIN job: HOSTILE sweep of the 089 NCAA early-post build. Attack, do not audit.
+
+TARGET: builds/089_ncaa_early_post/stage/ — seal SHA256SUMS sha256 25839982d670c1bec561c5701c2ea0cc442f5cee6469d7f7123b195de247acc1. Read builds/089_ncaa_early_post/RETURN.md plus the re-check (builds/094_sweep_recheck_089/sweeps/recheck.md) and MEGA (builds/095_sweep_mega_089/sweeps/mega.md) reports first.
+
+Named attack surfaces: any path from the early-post code to a non-sandbox route or a staking call (the switch set, route resolution at runtime, config corruption falling back to unsafe defaults); the first-calling-price lock under races (two scan cycles, a restarted process mid-post, a post that lands but whose ledger write fails — can it double-post?); date confusion (a future page whose date assertion could be fooled, PT vs ET slate dates); a malformed or hostile Bovada payload (missing fields, absurd lines) reaching a post; the early ledger's integrity (append-only? can a later run rewrite a locked price?); whether an early call can fire for a game the game-day lane has already called, or for a cancelled game.
+
+Write your report to builds/096_sweep_hostile_089/sweeps/hostile.md with the format-2 header (gate hostile, package 089_ncaa_early_post, seal 25839982…, job 096_sweep_hostile_089, verdict) and every finding stamped class + origin + scope flag. PASS requires no ACTUAL open. Your RETURN.md states the verdict, the report's sha256, and any ACTUAL in one line each.
