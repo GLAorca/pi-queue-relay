@@ -1,0 +1,13 @@
+TB COMBINED BUILD (one build, no split; Ryan's rulings 2026-12-31). Plain job. Base: tb_system 1.2.0 live on the Pi (spoken conversion live since Dec 27; formal posting OFF, shadow posts ON to sandbox, no staking). tb_system is outside the ship-install allowlist: ship as a sealed installer in the 068/107 pattern.
+
+PART 1 — spoken grammar (Ryan's tap, 2026-12-31 10:19 PT): "I like <team> in regulation" counts as a commit, nhl_reg_spoken lane only. Origin: the 2026-12-31 PIT@OTT video 5zTIZ56kf2Q — all four Senators segments said "I like Ottawa in regulation" (no commit verb) and were flagged "spoken grammar: no commit verb". Rules: hedges, conditionals, negations and recaps still flag; "I'm looking at" is NOT covered; the change is NOT retroactive (the Senators rows stay flagged). Downstream unchanged: book-price capture only (a spoken price is never a price), the goalie gate exactly as-is, shadow/sandbox posting per the lane switch. Prove it with a spoken-line corpus: "I like" commits convert; hedged, conditional, negated and recap variants still flag; other lanes' grammar untouched.
+
+PART 2 — regulation post format (Ryan's rulings, 2026-12-31 ~12:13 PT), sandbox posts only:
+1. The one-line regulation bet gains the GAME DATE (weekday + month/day), still exactly one line.
+2. Under the bet line, a block headed exactly "Model Situational Accuracy -" showing: the bet-on team's record in Brandon's GRADED regulation bets when he bet ON them (e.g. Canes 4-1), and the bet-against team's record when he bet AGAINST them (e.g. Canucks 4-0). Source: the graded TB NHL regulation ledger only; ungraded/pending never count; a side with no graded history shows 0-0.
+3. The RETURN renders one real post before/after, with the shown records traced to specific ledger rows.
+Ledgers, wagers and grading are unchanged by Part 2.
+
+Non-goals: no other lane's grammar; no retroactive regrade; no staking, posting-switch or judge changes (the judge stays HELD).
+
+Process: follow SWEEP_PROCESS_POLICY.md; the desk queues the three sweeps (re-check, MEGA, hostile) on your final seal — the package is not install-ready until they PASS on that seal. RETURN.md: verdict first, the corpus results, the before/after render with its ledger trace, and the seal hash. Install waits for Ryan's tap on the exact hash.

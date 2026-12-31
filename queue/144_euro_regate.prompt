@@ -1,0 +1,13 @@
+EURO + AHL RE-GATE, RE-RUN (Ryan's tap, 2026-12-31). Plain job. The earlier Euro install tap is VOID. Desk correction of record (2026-12-30): the Pi has NOT restarted since Dec 8, the Dec 26 restart was the desk VM, and NO Euro poller ever existed on the Pi — the original gate's returns assumed one. Forward record is n=0 in every cell; all existing verdicts are backtest-only. This job re-runs the gate against the Pi as it actually is and produces a fresh ship package with a fresh tap.
+
+Scope:
+1. Design the capture/polling layer as Pi-native non-agent owners (systemd timers/services on the Pi). No agent owns a time-sensitive function. Name each timer's cadence and heartbeat in the RETURN.
+2. Lanes, exactly as ruled: goalie factor RECORD-ONLY (it fails all 8 leagues; no betting or posting weight); RED ML (Liiga / DEL / Czech / Swiss) SHADOW-ONLY; shadow cells carried: Czech totals +0.156 (n=187), Swiss totals +0.076 (n=134), Norway ML +0.043 (no Kalshi route — shadow record only); AHL ML SHADOW-ONLY (AHL proves forward only).
+3. Starter capture at T-30 for every in-scope league, the capture source named per league.
+4. RC3-1 / HOS3O-1 stays a RULED NAME in the register; RC1-6 stays a non-promise. Do not re-litigate either.
+5. Every cell's forward record starts at ZERO under this build; backtest numbers are context, never forward evidence.
+6. The RETURN names, per league: the timer, the capture source, the lane's mode (shadow / record-only), and the forward bar that would earn a staking or posting proposal.
+
+Non-goals: no staking, no posting, no switch flips; no desk-side Euro work (Pi-native only); no re-running the original gate's analysis — this is a re-gate of the delivery mechanics against the ruled lane set.
+
+Process: follow SWEEP_PROCESS_POLICY.md; the desk queues the three sweeps (re-check, MEGA, hostile) on your final seal — the package is not install-ready until they PASS on that seal. RETURN.md: verdict first, the per-league table, and the seal hash. Install waits for Ryan's tap on the exact hash.
