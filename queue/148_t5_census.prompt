@@ -1,0 +1,11 @@
+T-5 CENSUS: LATE GOALIE CONFIRMATIONS (Sonar) (Ryan's tap, 2026-12-31; the T-5 last-look scoping was tapped Dec 29). Plain job, READ-ONLY. Why: Dec 29 STL@COL — Hofer was confirmed at T-5:41, past Sonar's T-10 card cutoff, and the card never fired. Before anyone designs a T-5 last-look, count how often confirmations actually land between T-10 and puck drop.
+
+Scope:
+1. Window: every NHL slate from 2026-12-15 (the current Sonar era) through the night before this job runs.
+2. For each game, from the desk/Pi capture records: when each starter's confirmation first appeared (DFO primary, Goalie Post fallback), relative to puck drop.
+3. Report: total games; confirmations landing in each bucket (before T-60, T-60..T-30, T-30..T-10, T-10..puck drop, never confirmed); how many HIGH-gate cards the T-10..puck-drop bucket would have added or changed, game by game; the T-30..T-10 bucket counted the same way as the comparison.
+4. Every number traced to its capture rows — no estimates. Games whose confirmation time cannot be established are counted separately as unknown, never guessed.
+
+Non-goals: no change to card timing, the T-1h rescan, or any posting behaviour. The census informs a later ruling; it does not make one.
+
+Deliverable: RETURN.md with the bucket table and the per-game late-confirmation list. No seal, no install. The desk re-checks the counts before carrying them to Ryan.
