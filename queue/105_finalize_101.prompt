@@ -1,0 +1,13 @@
+You are Claude on the Pi, launched by the claude-supervisor. FINALIZE the 101 NCAA early-post format package for the install tap. All three sweeps PASSED on seal f20ecade55ebc05b7b03c6e7bd9fb1692ceadf66909a5827308bd0b6233417f7:
+- 102 re-check PASS, report builds/102_sweep_recheck_101/sweeps/recheck.md sha256 2df2c4735f12028bb7299e4c3f80f3a974b34f9eb453502206132fa82592caf2
+- 103 MEGA PASS, report builds/103_sweep_mega_101/sweeps/mega.md sha256 7fd16d8c6a0f057bdbafcc9272cc128d748a7c0c9941d544a253a07ae32c842b
+- 104 hostile PASS, report builds/104_sweep_hostile_101/sweeps/hostile.md sha256 31f457eea304d28754b10b5f14587508e2f68847753ddfcb354b5619b1ac6818
+
+DO (same pattern as job 097's finalize of 089):
+1. Verify builds/101_ncaa_early_post_format/stage/package/SEAL.json still hashes to f20ecade… and every payload file matches it. STOP and report if anything differs.
+2. Verify the three sweep reports hash to the values above. STOP and report on any mismatch.
+3. Move (do not copy) stage/package → builds/101_ncaa_early_post_format/package/, placing the three reports in package/sweeps/ byte-identical to the originals.
+4. Write package/MANIFEST.json in the format-2 shape (format 2, package 101_ncaa_early_post_format, seal_sha256 = the SEAL.json sha256, sweeps map with the three report sha256 values above), using the same serializer ship-pack/097 used — the manifest must be accepted by the live ship-install's own parse (validate read-only the way 097 did).
+5. RETURN.md: state the MANIFEST.json sha256, the package path, the payload file list with dests, and confirm the RUNBOOK (stage/RUNBOOK.md, S0–S6) is the install procedure the desk will follow after the tap.
+
+Do NOT install anything. Do NOT run ship-install (the desk runs the dry-run). Modify nothing outside builds/101_ncaa_early_post_format/ and your own work dir.
