@@ -1,0 +1,15 @@
+SCOPE ONLY — one question, short RETURN. No implementation, no seal.
+
+Situation: workflow build 115_m0_runner_proof2 (the M0 runner proof, re-seed) sealed fine and the runner drove all three sweeps itself. Re-check returned, MEGA returned PASS and was attested (its findings list carries the item as '112-O-1'). The hostile returned verdict PASS, but its WORKFLOW-FINDINGS block wrote one carried finding line as:
+
+  finding: 112 O-1 | MARGINAL | ORIGINAL | scope=no | runner has not yet reached TAP_WAITING in production
+
+— with a SPACE in the ID where every other stamp uses a hyphen. The runner's parser rejected the line ('finding line not stamped correctly') and HALTED the build at 22:13 PT instead of attesting the hostile report and writing the TAP record. The build sits HALTED; the gate is held; nothing else is queued.
+
+Question: how should this be remedied? Candidates the desk sees (evaluate these and any better one you find):
+(a) Close 115 and re-seed M0 with the carried IDs hyphenated (desk's current rec) — cheap, but a future sweep session can typo an ID again and halt another build the same way.
+(b) Patch the runner's findings parser to normalize finding IDs (e.g. collapse internal whitespace in the ID token) — a supervisor-tree change: build + 3 sweeps + hand-applied root step on the user's tap.
+(c) Change the sweep report template/grammar so IDs are validated or constrained at write time.
+(d) Treat a malformed findings line as a re-sweep trigger (runner regenerates that sweep) rather than a HALT.
+
+RETURN: your single recommendation, the reasoning, what would flip it, and the size of any build involved. Name whether the re-seeded M0 (if that is part of it) should run before or after any runner change.
