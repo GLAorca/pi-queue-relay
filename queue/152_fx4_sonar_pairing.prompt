@@ -1,0 +1,12 @@
+FX-4: SONAR PAIRING GUARDS (Ryan's tap, 2026-12-31; from the Dec 29 ship-package audit, SPA-D-2). Plain job. Why: the pairing fix (PX-3) shipped on a focused check only, with the main card-system suite left out of its evidence; on the live tree 3 tests in test_fix5_hostiles.py fail ("unpaired never confirms", "day-ahead stamp doesn't confirm") because the fixture uses fake team abbreviations the new pairing rule refuses — the guards no longer exercise anything. Two later builds (tiles, overflow) normalised the failures as baseline.
+
+Scope:
+1. Reproduce the 3 failures from a copy of the live tree (read-only on live) and confirm the cause.
+2. Fix the FIXTURE (real team abbreviations) so each guard again tests its invariant. Prove each guard both ways: it FAILS against a deliberately broken copy (mutation) and PASSES on the live code.
+3. Re-baseline: the full card-system suite must be 0-fail; every later gate dir that recorded a "7 failures baseline" gets a correction note (written by this job into its own build output for the desk to file, or into the gate dirs if they live on this machine — name which in the RETURN).
+4. Seal the test-only change; the desk queues re-check + MEGA + hostile on the final seal per SWEEP_PROCESS_POLICY.md.
+5. Author SHIP_PACKAGE.md per the ship-package standard after the gates (the desk supplies their returns if they are not in this job's build dir — if they are missing, end the RETURN at the seal with the package marked NOT TAP-READY and say what is missing). A test-only install is still an install.
+
+Non-goals: no change to the pairing rule itself or any live Sonar behaviour — this restores the guards that watch it. No installs, no switch flips.
+
+RETURN.md: SWEPT SEAL / GATE VERDICT lines first (S-2), the mutation proofs, the suite counts before/after, the correction notes, and the seal hash. Install waits for Ryan's tap on the exact hash.
