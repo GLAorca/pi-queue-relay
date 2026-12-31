@@ -1,0 +1,18 @@
+WORKFLOW: build
+TAP: ship-install
+---
+M0 re-seed 3 — prove the live workflow runner in production (scope 112, adopted 2026-12-30). Attempt 114 halted on an unbuildable payload; attempt 115 sealed and swept (re-check returned, MEGA PASS attested, hostile verdict PASS) but the runner halted attesting the hostile report: one carried finding line wrote the ID as "112 O-1" with a space. Scope 116 traced the typo to the desk-side prose the sweep copied, and the user ruled: re-seed with machine-form IDs, no runner change.
+
+PAYLOAD (unchanged, ruled 2026-12-30): candidate C manifest — the 26 paths in the current manifest PLUS the 3 files the 089 install added (code/ncaa_v3_advance.py, code/ncaa_v3_sandbox.py, tests/test_early_post.py), 29 paths, C-sorted, every entry re-hashed from the live tree AT BUILD TIME. Dest: /home/orca-gla/orca/ncaa_v3/state/installed_manifest.sha256, mode 0640, same sha256sum-line format, no self-hash line. One-file ship-install package.
+
+CARRIED REGISTER — use these IDs in EXACT machine form everywhere, prose included. Copy the finding lines literally:
+finding: 112-O-1 | MARGINAL | ORIGINAL | scope=no | runner has not yet reached TAP_WAITING in production
+finding: P-3 | MARGINAL | ORIGINAL | scope=no | stale installed_manifest.sha256; nothing reads the file
+finding: F114-1 | MARGINAL | ORIGINAL | scope=no | manifest stale in 9 of 26 entries, omits 3 installed files
+finding: F114-2 | MARGINAL | ORIGINAL | scope=no | 114 brief dest path did not match the real file location
+finding: F114-3 | MARGINAL | ORIGINAL | scope=no | hand-applied changes leave no Pi-side install record
+finding: F115-1 | MARGINAL | ORIGINAL | scope=no | carried from the 115 MEGA on the superseded seal
+finding: F115-2 | THEORETICAL | ORIGINAL | scope=no | carried from the 115 MEGA on the superseded seal
+finding: M0-1 | THEORETICAL | ORIGINAL | scope=no | carried from the 115 MEGA on the superseded seal
+
+This build is the runner's production proof: BUILDING -> SWEEPING (three generated sweep jobs) -> TAP_WAITING -> gate released. The RETURN must report each runner state transition with timestamps, the three generated sweep job ids, the TAP record path, the ship-install --dry-run result, and the manifest sha256 the TAP record carries. Do not install anything; the TAP waits for the user.
