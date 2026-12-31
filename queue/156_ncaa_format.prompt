@@ -1,0 +1,17 @@
+WORKFLOW: build
+TAP: ship-install
+---
+NCAA FORMAT BUILD (Ryan's rulings 2026-12-31: one formatter for every path, the game-day path adopts the approved format, the game date and the :ncaa: emoji on the line, and ONE POST PER GAME). Base: the live NCAA v3 system on the Pi (builds 089 early-post and 101 format are installed; the early-post path already emits the approved one-line format, the game-day poster does not).
+
+Diagnosis (desk-verified read-only on the Pi, 2026-12-31): the Niagara early call in /home/orca-gla/orca/ncaa_v3/data/v3/early_post_totals.jsonl closed with close_reason "gameday_handover"; the game-day poster /home/orca-gla/orca/ncaa_v3_poster/ncaa_v3_poster.py with template ncaa_v3_post_template.txt ("Model fair: {fair}\nStart: {start}") still uses the OLD multi-line format. Result today: an early call posts one-line while early, then the day-of slate posts the SAME game a second time in the old format. Ryan confirmed the double post from his own watching.
+
+Scope:
+1. ONE formatter for every NCAA totals post: the early-post path and the game-day poster produce the identical approved one-line format. No path keeps the old multi-line template. A game first called on game day posts in the approved format.
+2. The line gains the GAME DATE (weekday + month/day, e.g. "Thu Dec 31"), still exactly one line, TB one-line style otherwise unchanged.
+3. The line starts with the Discord custom emoji <:ncaa:1563460788432408646> followed by a space, then the bet text. (Ryan first pasted the :nhl: emoji and corrected it; :ncaa: is the ruling.)
+4. ONE POST PER GAME (ruled): a pick posts exactly once — its first post, in the approved format. The game-day path checks the early-post record and skips any game already posted; a game first called on game day posts once, in the same format. Acceptance test: across a slate mixing early-called and game-day-called games, exactly one post per game and zero old-format posts — show the test and its counts in the RETURN.
+5. If the same poster also serves the ML shadow sandbox posts, those adopt the same format in this build; the RETURN says whether it does.
+
+Non-goals: no change to what gets called, the prices used, staking (off), or the totals posting switch. Ledgers and grading unchanged.
+
+Process: follow SWEEP_PROCESS_POLICY.md; the workflow runner queues the three sweeps (re-check, MEGA, hostile) on the final seal automatically, cycles ACTUAL fix rounds on its own (recalibration first when a finding is fix-born), and stages the install tap itself when the sweeps pass — build to the final seal and end the session there; do not install anything. Ship as a sealed package in the 089/101 pattern. RETURN.md: verdict first, the acceptance-test counts, one real post rendered before/after for each path, and the seal hash. Install waits for Ryan's tap on the exact hash.

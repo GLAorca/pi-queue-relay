@@ -1,0 +1,15 @@
+WORKFLOW: build
+TAP: none
+---
+WT-2: WTLOG DETAIL-PATH FIXES (Ryan's tap, 2026-12-31). Base: wtlog 1.1.0 live on the Pi (installed Dec 29) — WagerTalk write-up capture, verbatim, zero extra GETs, detail-fetch switch OFF. This build fixes the three detail-path MARGINAL findings from the WT sweeps. It does NOT flip the detail-fetch switch (a separate tap, later, only after these land).
+
+The three fixes, by ID:
+1. MEGA-2: a zlib.error raised on the detail path is missing from an except tuple, so a corrupt detail response escapes as a crash instead of a handled capture failure. Add it; prove the failure path with a corrupt-payload test.
+2. HF-2: 'interrupted' detail attempts are unbounded — an interrupted fetch can retry forever. Bound the attempts; name the bound in the RETURN; prove it with a test that forces repeated interruption.
+3. RC-4: the detail path follows redirects without journaling them. Journal every redirect (from, to, status) so a capture's provenance is complete; prove it with a redirecting test fixture.
+
+Acceptance: each fix has a failing-before / passing-after test; the detail-fetch switch is still False in the shipped config, verified by read-back in the RETURN; capture behaviour with the switch off is unchanged across the existing capture corpus (regression run, counts in the RETURN).
+
+Non-goals: no switch flip; no extra GETs in the off state; no change to the WagerTalk L20 log-only lane.
+
+Process: follow SWEEP_PROCESS_POLICY.md; the workflow runner queues the three sweeps (re-check, MEGA, hostile) on the final seal automatically, cycles ACTUAL fix rounds on its own (recalibration first when a finding is fix-born), and stages the install tap itself when the sweeps pass — build to the final seal and end the session there; do not install anything. RETURN.md: verdict first, per-fix test evidence, the switch read-back, and the seal hash. Install waits for Ryan's tap on the exact hash.
