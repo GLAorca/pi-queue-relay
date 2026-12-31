@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: ship-install
+---
+M0 — prove the live workflow runner in production (scope 112, adopted by the user 2026-12-30; Claude's recommendation: run M0 before anything is built on the runner).
+
+This build is the runner's first production drive: BUILDING -> SWEEPING (three generated sweep jobs) -> TAP_WAITING -> gate released. The payload is deliberately trivial; the state machine's path is the deliverable.
+
+PAYLOAD: the NCAA v3 installed_manifest refresh. The N-1 close-out left /home/orca-gla/orca/ncaa_v3/installed_manifest.sha256 pinning a stale hash (f657dcc2...). Recompute the manifest from the live installed N-1 file set exactly as the N-1 install record defines it, and package the corrected installed_manifest.sha256 as a one-file ship-install package (dest under /home/orca-gla/orca/ncaa_v3/, mode 0640). If the correct manifest content cannot be established unambiguously from the install record and the live tree, STOP: report why in the RETURN's WORKFLOW-SEAL block notes and do not fabricate a payload.
+
+RETURN must report, step by step: each runner state transition with timestamps, the three generated sweep job ids, the TAP record path, the ship-install --dry-run result the runner obtained, and the manifest sha256 the TAP record carries. Do not install anything; the TAP waits for the user.
