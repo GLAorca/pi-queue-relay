@@ -1,0 +1,5 @@
+FIX ROUND for build 122_m2_desk_ro (M2 desk-ro). Plain job. All three sweeps of seal 84044cf9 FAILED, each with exactly one ACTUAL, all ORIGINAL (not fix-born — no recalibration applies):
+- RC122-1 (re-check, builds/123_recheck_122/)
+- MG122-1 (MEGA, builds/124_mega_122/)
+- H125-1 (hostile, builds/125_hostile_122/)
+Fix exactly those three findings and nothing else. Read each sweep's report for the full finding text. Base: the 122 stage (verify SHA256SUMS sha 84044cf9 first). Produce a NEW seal in your own stage/ (SHA256SUMS + file list), re-run the build's full test suite, and state in your RETURN: the new seal's SHA256SUMS sha256, how each of the three findings is closed, and any new findings stamped at discovery (class + origin, hyphenated IDs). Do NOT apply anything. The desk queues the three sweeps on your new seal.
