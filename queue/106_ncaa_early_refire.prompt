@@ -1,0 +1,18 @@
+You are Claude on the Pi, launched by the claude-supervisor. REFIRE job (Ryan's instruction, Dec 30 2026): the NCAA v3 early-post format change (build 101) is now INSTALLED. Re-post the early calls that went out in the old format, once each, in the new TB one-line format.
+
+CONTEXT: at 2026-12-30 17:30 PT the advance pass posted 8 early calls to the sandbox in the old format ("NCAA early (sandbox) · …"). Build 101 changed render() in /home/orca-gla/orca/ncaa_v3/code/ncaa_v3_advance.py to "{Away} vs {Home} — {Over|Under} {line} · {price}". The installed render check printed exactly these 8 lines for the locked calls in the live ledger:
+Niagara vs Penn State — Under 6.5 · −135
+Colorado College vs Alaska-Anchorage — Over 5.5 · −135
+Stonehill vs Notre Dame — Over 5.5 · −130
+Miami vs Maine — Under 5.5 · −130
+Denver vs Bowling Green — Over 5.5 · −115
+Merrimack vs Connecticut — Over 5.5 · −135
+Vermont vs RPI — Under 6.5 · −150
+Northeastern vs Long Island — Over 5.5 · +100
+
+DO:
+1. Read the live ledger /home/orca-gla/orca/ncaa_v3/data/v3/early_post_totals.jsonl (read-only; you have ACL read). Select rows with an early_call whose post.status is "sent" and whose game has NOT started yet (start_epoch > now). Expect exactly the 8 above; if the set differs (a game started, a new call posted since, a row closed), STOP and report the difference instead of posting.
+2. For each selected row, render the text with the INSTALLED ncaa_v3_advance.render(row) (import the live code read-only) and confirm it matches the expected line for that game. Any mismatch → STOP and report.
+3. Post each line once via the live ncaa_v3_sandbox.post_play with a refire-specific dedupe key: the row's original post key + "|refire-101". This keeps the refire exactly-once on its own claim and never touches the original claims. Use the sandbox module's own route loading (routes.json plays route, read at runtime by your process; the URL never appears in your output, logs or RETURN). Space the posts the way the advance pass does (POST_SPACING_S).
+4. Do NOT modify the ledger, the original claim files, switches, or any live file. Your only writes are the refire claim files + journal rows the sandbox module itself creates, and your own work dir.
+5. RETURN.md: list each refired line with its outcome (sent / failed / in_doubt + http code), the count, and any row you skipped and why.
