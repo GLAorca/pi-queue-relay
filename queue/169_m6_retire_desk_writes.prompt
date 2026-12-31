@@ -1,0 +1,16 @@
+WORKFLOW: build
+TAP: ship-install
+---
+M6: RETIRE DESK WRITES (Ryan's tap, 2026-12-31; 112 design adopted Dec 30). Runs LAST in the current line, and the Q-9 inventory (job 168, immediately ahead) finalizes this build's scope — read its RETURN first; if it is missing or incomplete, stop and say so.
+
+Goal: the desk becomes read-only for real. The signed GitHub pipeline (M3 input + M5 orders) is the desk's only write channel to the Pi, and every root action needs two independent parties — a signed desk order and the runner's own record.
+
+Scope:
+1. Remove the desk's write-capable access to the Pi per the Q-9 inventory's RETIRE list: the orca-gla login's write paths, any desk-held sudo, and any desk-owned write jobs — each removal verified by read-back in the RETURN (the access actually fails).
+2. Preserve, untouched: the M2 desk-ro read-only login and its verbs; the M3 signing key (desk-side); break-glass, which is Ryan's alone.
+3. Carry the standing exceptions honestly: any exception Ryan has granted by name stays listed in the RETURN as still-open or closed, never silently dropped.
+4. Prove the end state: the retired writes are attempted from the desk side (coordinate the attempts through the RETURN's instructions if the session cannot run them itself) and each is refused; one full pipeline cycle (seed → build → sweeps → staged tap → signed close) using only the pipeline completes.
+
+Non-goals: no change to what the pipeline may do — M6 removes the desk's side door; it does not widen the front door. No change to Ryan's access or the Pi's own services.
+
+Process: follow SWEEP_PROCESS_POLICY.md; the workflow runner queues the three sweeps (re-check, MEGA, hostile) on the final seal automatically, cycles ACTUAL fix rounds on its own (recalibration first when a finding is fix-born), and stages the install tap itself when the sweeps pass — build to the final seal and end the session there; do not install anything. This build touches the supervisor/runner trust surface: hold-until-installed class under the M5 order rules. RETURN.md: verdict first, per-item removal read-backs, the end-state proof, and the seal hash. Install waits for Ryan's tap on the exact hash.

@@ -1,0 +1,16 @@
+WORKFLOW: build
+TAP: ship-install
+---
+PI BUILD ALERTS REWORK (Ryan's tap, 2026-12-31). Why: the Pi posts a RETURN alert to Discord for every sub-piece of a build — every sweep, every fix round, every recalibration. Ryan wants build-level alerts only, three of them.
+
+Scope:
+1. Find the alert path that posts build RETURN alerts today (the supervisor/runner alerting on this machine) and replace the per-piece RETURN alerts with exactly three build-level alerts, worded exactly:
+   - "🟢 <BUILD NAME> Started" — when a build's session starts.
+   - "🟢 <BUILD NAME> Ship Package Staged" — when the build's package is staged and its tap is waiting.
+   - "🔴 <BUILD NAME> (<error>)" — when a build fails, its session dies, it halts, or a sweep finds fix-born issues; the reason goes in the parentheses. Fix-born findings are named in the error text; the recalibration the runner already runs automatically on fix-born findings is the response and gets no alert of its own.
+   <BUILD NAME> is the build's stem name as the runner records it (e.g. 157_tb_combined).
+2. No other build alerts: nothing for sweeps, fix rounds, recalibrations, or any other sub-piece.
+3. Nothing else changes: the systems' ops alerts (all-Pi-alerts) and the sandbox play posts are untouched; the runner still records every return in status.json exactly as now — only the Discord alerting changes. Webhook values stay in /etc/claude-sup, never in files, logs or the RETURN.
+4. Proof in the RETURN: one real build's alert trail under the new rules — the Started and Ship Package Staged lines as posted, plus one 🔴 line from a deliberately failed test build.
+
+Process: WORKFLOW BUILD — follow SWEEP_PROCESS_POLICY.md. The workflow runner queues the three sweeps (re-check, MEGA, hostile) on the final seal automatically, cycles ACTUAL fix rounds on its own (recalibration first when a finding is fix-born), and stages the install tap itself when the sweeps pass — build to the final seal and end the session there; do not install anything. This build touches the supervisor's alerting: hold-until-installed class under the M5 order rules. RETURN.md: verdict first, where the alert path lived, the three trigger points as wired, the proof trail, and the seal hash. Install waits for Ryan's tap on the exact hash.

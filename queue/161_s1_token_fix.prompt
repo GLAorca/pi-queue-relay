@@ -1,0 +1,14 @@
+WORKFLOW: build
+TAP: ship-install
+---
+S-1: SUPERVISOR TOKEN-IN-ARGV FIX (Ryan's tap, 2026-12-31). The defect (finding S-1, from build 054): the supervisor launches Claude sessions with the OAuth token visible in plain argv, readable from the process table by any local user while a session runs. The stored copies are correct (0600 files); the exposure is only at launch. Live supervisor sha ddd117e1 — re-verify the base at build start and name any drift in the RETURN.
+
+Scope:
+1. Change the launch so the token never appears in argv: pass it by environment, an inherited fd, or a per-session 0600 file the session reads and the supervisor removes. The RETURN names the chosen mechanism and why.
+2. Proof: launch a session under the new path and show the token string appears nowhere in the process table (argv and environ of the session and its children) while the session authenticates and runs normally.
+3. No behaviour change otherwise: queue handling, heartbeat, kill/restart semantics and the runner's view of sessions unchanged — regression pass over the supervisor suite, counts in the RETURN.
+4. Rotation compatibility: the launch reads from the same source as today, so the three-copy rotation (desk ~/.claude/oauth_token, Pi orca-gla copy, /etc/claude-sup/oauth_token) keeps working unchanged.
+
+Non-goals: no token rotation in this build (Ryan's, by phone sign-in); no change to who holds the token or where it is stored. Never print the token value anywhere — proofs show absence, never the value.
+
+Process: follow SWEEP_PROCESS_POLICY.md; the workflow runner queues the three sweeps (re-check, MEGA, hostile) on the final seal automatically, cycles ACTUAL fix rounds on its own (recalibration first when a finding is fix-born), and stages the install tap itself when the sweeps pass — build to the final seal and end the session there; do not install anything. This build touches the supervisor: hold-until-installed class under the M5 order rules. RETURN.md: verdict first, the mechanism, the absence proof, and the seal hash. Install waits for Ryan's tap on the exact hash.
