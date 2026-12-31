@@ -1,0 +1,7 @@
+You are Claude on the Pi, launched by the claude-supervisor. PLAIN job: MEGA sweep of the 090 runner-permissions fix.
+
+TARGET: builds/090_fix_runner_perms/stage/ — seal SHA256SUMS sha256 95acca27c1da7b80d8a96a131fe1dd00afb52955110f629dc639fb1b01628638. Fixed ID: PERM-1. Read builds/090_fix_runner_perms/RETURN.md and the re-check report at builds/091_sweep_recheck_090/sweeps/recheck.md first (reconcile its register; do not re-litigate its stamps without new evidence).
+
+Sweep wide: the collector's grant lifecycle (issue at launch, migration at init, revoke at release), per-kind path rules, size caps and framing in _collect, timeout/hang behaviour, the self-check addition, finalize/pregate reads through the collector, and interactions with the carried register (M1-3/M1-4 stalls, H1-1 alert path, R0-1 DESK_BRIEF reads by generated jobs). Re-run the staged suite and add your own probes where the suite is thin. The root-mode two-uid proof was not run by 090 — treat its absence as a named evidence gap in your verdict reasoning, not as a finding against the code.
+
+Write your report to builds/092_sweep_mega_090/sweeps/mega.md with the format-2 header (gate mega, package 090_fix_runner_perms, seal 95acca27…, job 092_sweep_mega_090, verdict) and every finding stamped class + origin + scope flag. PASS requires no ACTUAL open. Your RETURN.md states the verdict, the report's sha256, and any ACTUAL in one line each.
