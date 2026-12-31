@@ -1,0 +1,17 @@
+You are Claude on the Pi, launched by the claude-supervisor. BUILD: change the NCAA v3 early-post sandbox line to the approved TB one-line format. Ryan's ruling (Dec 30, 2026): each early call keeps its OWN post (already true — do not change posting cadence, spacing, dedupe, or attempts), and the post text becomes the one-line TB format.
+
+TARGET FILE (live): /home/orca-gla/orca/ncaa_v3/code/ncaa_v3_advance.py — function render(row), currently:
+"NCAA early (sandbox) · {away} @ {home} · {Side} {line} ({price}) · fair {fair:.2f} · Bovada · {date/time ET}"
+
+NEW FORMAT — exactly the TB play_line shape (tb_system/app/tb_system.py play_line, totals branch):
+"{Away} vs {Home} — {Over|Under} {line} · {price}"
+Example: "Northeastern vs Long Island — Over 5.5 · +100"
+Rules: side capitalized Over/Under; line in %g format; price in American format with explicit sign (+100 / -135); separator is " — " before the side and " · " before the price; if price is missing, omit the " · {price}" segment entirely (mirror TB); team names through the existing _safe_name(); the result is ONE line — no CR/LF/tab can survive (collapse whitespace like TB does). No "NCAA early", no "(sandbox)", no fair, no book, no date/time in the post text. The route still tells them apart (sandbox route = plays).
+
+SCOPE: render() only, plus its tests. Nothing else changes: call locking, dedupe keys, claim files, posting loop, POST_SPACING_S, POST_BUDGET_S, MAX_POST_ATTEMPTS, switches, ledgers, timers — all untouched. Already-posted calls (the 8 from Dec 30 17:30 PT) are NOT re-posted or edited; their claim files stand. New calls from the next scan onward use the new format. Note in your RETURN what happens to a call locked before install but not yet posted at install time (it should render with the new format when it posts — confirm or name it).
+
+BASE: the live tree as installed by 089 (seal 25839982d670c1bec561c5701c2ea0cc442f5cee6469d7f7123b195de247acc1, manifest 727a2947ea3bdecc58f113b4a0e6a5b615c0dff4298194753946dfabd887bc95). Verify the live ncaa_v3_advance.py hash matches the 089 seal before building; STOP and report if it differs.
+
+TESTS: update/add render tests covering: over and under, positive and negative price, missing price, names needing _safe_name cleanup, and a byte-check that no other behaviour changed (run the full v3 suite; the early-post tests from 089 must pass with only render-text expectations updated). Differential: run the advance pass on fixtures with the old and new code — ledgers, calls, dedupe keys and post counts identical; only the posted text differs.
+
+DELIVERABLE: a sealed ship-install package in your work dir (stage/ with the changed file(s) at live-relative paths under ncaa_v3/, SEAL.json per the format-2 pattern used by 089), RETURN.md with the seal sha256, the base verification, test counts, and your recommendation. Do NOT install. This build gets the full sweep package (re-check + MEGA + hostile) on its final seal before any install tap.
