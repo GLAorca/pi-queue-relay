@@ -1,0 +1,9 @@
+Q-9: ORCA OPERATIONAL-ACCESS INVENTORY (Ryan's tap, 2026-12-31; ruled in the 112 design, Q-9: Orca operational desk access IS in read-only scope, and this inventory runs before M6). Plain job, READ-ONLY: change nothing — no key removed, no login disabled, no file edited.
+
+Scope:
+1. Enumerate every way the desk (the Muse VM, its keys and logins) can currently reach Orca operations on this Pi: logins, keys, sudo paths, write-capable commands, timers or jobs the desk owns, and any standing exceptions granted by Ryan's taps (each named with its date, from the records available on this machine).
+2. Classify each entry: KEEP READ-ONLY (fits the M2 desk-ro model) / RETIRE AT M6 (a write path M6 removes) / MOVE TO PI (a function that should become a Pi-native owner) / RYAN-ONLY (break-glass material).
+3. For each RETIRE or MOVE entry: what breaks when it goes, and what has to exist first.
+4. Evidence, not recollection: verify every checkable claim by read-back (key files, authorized_keys lines, sudoers entries, unit lists), with counts and file hashes in the RETURN. Where the desk side of a path cannot be inspected from here, say so plainly instead of guessing.
+
+Deliverable: RETURN.md with the inventory table in the classification above — the direct input to M6's final scope.
