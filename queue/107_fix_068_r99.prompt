@@ -1,0 +1,15 @@
+You are Claude on the Pi, launched by the claude-supervisor. FIX job for the 068 NG-3 (tb_system 1.3.0 negative-goalie) seal. The seal FAILED its MEGA (099) and hostile (100) sweeps on ONE ACTUAL. Per policy this fix names ACTUALs only.
+
+READ FIRST: builds/099_sweep_mega_068/RETURN.md and builds/099_sweep_mega_068/sweeps/mega.md (finding R99-1, tied R98-5); builds/100_sweep_hostile_068/RETURN.md (independent confirmation); builds/098_sweep_recheck_068/sweeps/recheck.md (R98-5 as stamped there); builds/068_ng3_redo2/RETURN.md.
+
+FIX ONLY:
+- **R99-1 (ACTUAL, ORIGINAL) — clause-chaining polarity inversion.** The NEG matcher swallows the "no bet" of the NEXT clause: `Devils vs Mammoth under 6.5 if Allen starts, no bet if Hellebuyck starts` registers as Allen-must-NOT-start (NEG) + Hellebuyck-must-start (POS) — exactly backwards — and with Hellebuyck confirmed the play CONVERTED (shadow wager + sandbox post + counter). 15 variants reproduce it in 099's corpus (`, pass if`, `- no bet if`, `; no play if`, `no bet with X`, `no bet if X`, `no bet (X)`, …). The fix must make clause chaining safe: each conditional clause is parsed on its own polarity; a "no bet / no play / pass" clause can never be consumed as the tail of a preceding positive condition, and no polarity inversion of either kind may survive. Correctness-only: no scope change, no new lane behaviour.
+- **R98-5 (THEORETICAL, ORIGINAL, tied to R99-1)** — fold in only the part that is the same seam (the mis-split); anything beyond R99-1's mechanism stays carried, named in your RETURN.
+
+DO NOT FIX: R99-2, R99-3, R99-4, R98-1..R98-4, F68-1..F68-6, A-1 residuals — all carried as stamped. If you believe any of them is actually the same defect as R99-1, say so in the RETURN with evidence and still do not fix it.
+
+BASE: the 068 seal (SEAL.json sha256 0b13e01e7142a370c2039dd9eb27170d588bc4e20b2ba18e7ee5355d51fc5da4). Verify the live tb_system is still 1.2.0 at the base hashes before building; STOP and report on drift.
+
+TESTS: 099's full polarity corpus (incl. the 904-line hostile corpus if reachable) must pass: the Dec 29 regression line still registers goalie_not_start Jake Allen; every 099 inversion variant now registers correctly or flags — never converts on the wrong goalie; positive-only rows byte-identical to 1.2.0; the full sealed suite re-run with counts in the RETURN; the populate() differential over the 1,502-item corpus still differs on exactly the items the corrected grammar legitimately changes — enumerate them, expect only chained-clause items beyond the Dec 29 line.
+
+DELIVERABLE: a NEW seal in your work dir (stage/package, same sealed-installer pattern as 068 — tb_system is outside the ship-install allowlist), RETURN.md with the new SEAL.json sha256, what changed file-by-file, test counts, the updated register (R99-1 and R98-5 marked fixed-pending-sweeps, everything else carried), and your recommendation. Do NOT install. The new seal gets the full sweep package (re-check + MEGA + hostile) before any tap, and the install stays held until FX-2 regardless.
