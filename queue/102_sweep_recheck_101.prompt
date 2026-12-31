@@ -1,0 +1,14 @@
+You are Claude on the Pi, launched by the claude-supervisor. RE-CHECK sweep of the 101 NCAA early-post format seal. Read builds/101_ncaa_early_post_format/RETURN.md first, and the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md.
+
+TARGET: /home/claude/builds/101_ncaa_early_post_format/stage/package (SEAL.json). SEAL.json sha256 must be f20ecade55ebc05b7b03c6e7bd9fb1692ceadf66909a5827308bd0b6233417f7 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+DO:
+- Verify every payload file's sha256 against SEAL.json; verify the base snapshot (builds/101_ncaa_early_post_format/base/BASE.files.sha256) against the CURRENT live tree /home/orca-gla/orca/ncaa_v3 — report any drift since the build (drift does not fail this sweep, but name it: the RUNBOOK preflight STOPs on drift, so it decides installability).
+- Read the full diff vs base and confirm it is confined to the brief: render() in ncaa_v3_advance.py plus its tests. NOTHING else — call locking, dedupe keys, claim files, the posting loop, POST_SPACING_S / POST_BUDGET_S / MAX_POST_ATTEMPTS, switches, ledgers, timers all byte-identical to base.
+- Verify the new render output byte-for-byte against the TB play_line totals shape (tb_system/app/tb_system.py play_line): "{Away} vs {Home} — {Over|Under} {line} · {price}"; side capitalized; line %g; price American with explicit sign; price missing → the " · {price}" segment omitted; _safe_name applied; exactly one line, whitespace collapsed, no CR/LF/tab.
+- Re-run the suite on the sealed bytes (101 reported 107/114 with the same 7 environmental failures 089 recorded — confirm the 7 are identical on base and seal, and that the 4 new render tests pass on the seal and fail on the old code).
+- Confirm 101's answer on the locked-but-unposted call question (a call locked pre-install but posted post-install renders in the NEW format) by reading the code path yourself.
+- Read stage/RUNBOOK.md (S0–S6) and check it against the tree it will run on: quiet-window check, base-drift preflight, timer stop/start names, install via ship-install on the tapped MANIFEST sha, post-install render proof. Name any step that would not work as written.
+- New findings: stamp class + origin at discovery.
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 recheck report at builds/102_sweep_recheck_101/sweeps/recheck.md per FORMAT2.md (package 101_ncaa_early_post_format, this seal's sha256, your job id). Sandbox only — modify nothing staged or live.

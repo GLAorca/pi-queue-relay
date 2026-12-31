@@ -1,0 +1,12 @@
+You are Claude on the Pi, launched by the claude-supervisor. MEGA sweep of the 101 NCAA early-post format seal. Read builds/101_ncaa_early_post_format/RETURN.md first, the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md, and the re-check report at builds/102_sweep_recheck_101/sweeps/recheck.md (reconcile its register).
+
+TARGET: /home/claude/builds/101_ncaa_early_post_format/stage/package (SEAL.json). SEAL.json sha256 must be f20ecade55ebc05b7b03c6e7bd9fb1692ceadf66909a5827308bd0b6233417f7 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+DO (your own harness, not 101's):
+- Render matrix: over/under × positive/negative/zero price × missing price × push lines (5, 5.5, 6, 6.5, 7) × team names with punctuation, unicode, very long names, names containing "vs", "—" or "·". Every output: exactly one line, TB shape, no field bleeding into another.
+- Differential: run the advance pass on fixture slates under base code and sealed code — ledgers, early calls, dedupe keys, claim files, post counts and post ORDER identical; only the posted text differs.
+- Posting behaviour unchanged: one post per call, dedupe claim before POST, in-doubt keeps the claim, definite failure frees it, MAX_POST_ATTEMPTS and POST_BUDGET_S honoured, a call locked pre-install and posted post-install renders the NEW text exactly once.
+- The 8 calls posted Dec 30 17:30 PT in the old format are never re-posted by the new code (their claims stand).
+- Confirm or re-stamp any findings from 101 and 102 with your own evidence. New findings: stamp class + origin at discovery; FIX-BORN items recalibrated in your RETURN (quiet-form if they clear).
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 mega report at builds/103_sweep_mega_101/sweeps/mega.md per FORMAT2.md (package 101_ncaa_early_post_format, this seal's sha256, your job id). Sandbox only — modify nothing staged or live.

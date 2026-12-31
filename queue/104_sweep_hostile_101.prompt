@@ -1,0 +1,12 @@
+You are Claude on the Pi, launched by the claude-supervisor. HOSTILE sweep of the 101 NCAA early-post format seal. Read builds/101_ncaa_early_post_format/RETURN.md first, the format-2 report spec at builds/048_ship_install_fold_fixes/stage/FORMAT2.md, and the re-check (builds/102_sweep_recheck_101/sweeps/recheck.md) and MEGA (builds/103_sweep_mega_101/sweeps/mega.md) reports.
+
+TARGET: /home/claude/builds/101_ncaa_early_post_format/stage/package (SEAL.json). SEAL.json sha256 must be f20ecade55ebc05b7b03c6e7bd9fb1692ceadf66909a5827308bd0b6233417f7 — verify it yourself at the start AND the end; if it differs, STOP and report.
+
+ATTACK:
+- Text injection through team names: a Bovada-supplied name carrying newlines, tabs, Discord markdown, @everyone/@here, a fake second play line, or text that makes the one-liner read as a DIFFERENT bet (another side, another line, another price). _safe_name is the seam — any output that is not exactly one truthful line in the TB shape is a finding; a wrong-bet read is ACTUAL.
+- Numeric edges: price None / 0 / string / float, line as string, fair NaN — render must never print a wrong price or side, and must never crash the posting loop into dropping or duplicating other calls.
+- Claim/dedupe games under the new code: pre-existing old-format claims, a claim planted for a future call, a locked-but-unposted call crossing the install boundary — no double posts, no lost posts.
+- RUNBOOK as the attack surface: it stops and starts live timers and runs ship-install as root steps by hand. Wrong timer names, a stop that does not hold during install, a start that fires a pass mid-verify, rollback gaps — anything that leaves the tree half-swapped or the lane down silently is a finding.
+- Confirm or re-stamp the 101/102/103 registers under attack. New findings: stamp class + origin at discovery; FIX-BORN items recalibrated in your RETURN.
+
+DELIVERABLE: RETURN.md with a `verdict: PASS` or `verdict: FAIL` line, plus the format-2 hostile report at builds/104_sweep_hostile_101/sweeps/hostile.md per FORMAT2.md (package 101_ncaa_early_post_format, this seal's sha256, your job id). Sandbox only — modify nothing staged or live.
