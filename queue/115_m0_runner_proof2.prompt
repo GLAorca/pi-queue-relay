@@ -1,0 +1,11 @@
+WORKFLOW: build
+TAP: ship-install
+---
+M0 re-seed — prove the live workflow runner in production (scope 112, adopted 2026-12-30). The first attempt (114) halted correctly: its payload premise was wrong. The user has now ruled the open questions from 114's RETURN:
+
+- Q-1 RULED: candidate C — the manifest is the FULL live installed set: the 26 paths in the current manifest PLUS the 3 files the 089 install added (code/ncaa_v3_advance.py, code/ncaa_v3_sandbox.py, tests/test_early_post.py), 29 paths, C-sorted, every entry re-hashed from the live tree AT BUILD TIME (114's evidence hashes are already stale-prone; do not reuse them).
+- Q-2 RULED: the dest is the real file: /home/orca-gla/orca/ncaa_v3/state/installed_manifest.sha256, mode 0640. Replace it; do not create a second manifest anywhere.
+
+Payload: a one-file ship-install package carrying the rebuilt installed_manifest.sha256 (same format as the current file: sha256sum lines, no self-hash line).
+
+This build is the runner's production proof: BUILDING -> SWEEPING (three generated sweep jobs) -> TAP_WAITING -> gate released. The RETURN must report each runner state transition with timestamps, the three generated sweep job ids, the TAP record path, the ship-install --dry-run result, and the manifest sha256 the TAP record carries. Do not install anything; the TAP waits for the user.
