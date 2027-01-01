@@ -1,0 +1,42 @@
+WORKFLOW: build
+TAP: none
+---
+BUILD 213 — tap-none install path: every released build ships a Claude-authored way to install it
+
+WHY (the 180 case, 2027-01-01): build 180_pi_heartbeat was TAP: none. Its sealed package
+(stage/package: SEAL.json + files/, one file, dest inside the ship-install allowlist) had
+no MANIFEST.json and no installer runbook (its seal block said "runbook: optional").
+ship-install refused it twice: first for the package path (stage/package, fixed by copying
+to builds/<name>/package), then for the missing MANIFEST.json — the runner writes that
+file only when it stages a TAP build, so a tap-none package can never be carried by
+ship-install as sealed. The desk then placed the sealed file directly as root and
+verified its hash. The bytes were right; the route was improvised, and Ryan's rule is
+that Pi writes go through a Claude-authored path. This build closes that gap so it
+cannot recur.
+
+SCOPE — make it true that every build the runner releases has an install path the desk
+can execute on Ryan's tap of the seal, with no improvisation:
+
+1. At release time for a TAP: none build whose package dests are ALL inside the
+   ship-install allowlist root, the runner stages the package the same way it stages a
+   TAP build (builds/<name>/package with a MANIFEST.json the ship-install format-2 gate
+   accepts, bound to the final seal and its three PASS reports), so ship-install can
+   carry it on Ryan's tap of the seal hash. The build stays TAP: none (no order through
+   the poller, no TAP_WAITING state) — only the staged package gains the manifest.
+2. A TAP: none build whose dests ship-install cannot carry must ship a sealed installer
+   runbook in its package (the 157/161/173/201 pattern). If it ships neither that nor a
+   carriable package, the workflow HALTS at seal time naming the missing install path —
+   extend the 177 Fix B pre-flight to cover it, before sweeps are generated.
+3. Record for 180: verify by read-back that the live status_post.py equals 180's sealed
+   sha (3e085d211a205e3ba3eb2d97e642637ac43312a77de02ea8ac1e346961f9cf00) and state it in
+   the RETURN, so 180's install has a Claude-side verification on record. Change nothing
+   about 180 itself.
+
+CONSTRAINTS: runner/supervisor class if the runner changes (own sealed installer,
+Ryan taps the seal; the installer must refuse while a session runs, as the pattern is).
+No change to TAP-build staging, the order grammar, the poller, or ship-install itself
+unless the RETURN names it as a scope item for Ryan. Full sweep package (re-check +
+MEGA + hostile) on the final seal. Proof tests: a sandbox tap-none build with
+allowlist dests releases with a ship-install-carriable package (dry-run accepts it);
+a sandbox tap-none build with supervisor dests and no installer halts at seal time
+naming the missing path; existing TAP staging byte-unchanged.
