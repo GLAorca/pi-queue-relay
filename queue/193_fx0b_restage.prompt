@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+Build: FX-0b re-stage — the desk-side watchdog package re-staged against current live files.
+
+Background: the FX-0b watchdog package's staged hashes went stale (desk-side re-stage owed since the ship-package audit; the R-3 install ruling stands; M2-1 reseal is owed before 2027-11-02). Proofs P-17/P-18 attach to this package (see the ship-package audit gate's PROOFS_OWED).
+
+Scope:
+- Re-stage the package against the CURRENT live files it touches: fresh hashes, fresh manifest, the sealed bytes re-derived from live, never from the stale stage.
+- Run the package checker; the RETURN states the live files' hashes, the new seal, and the P-17/P-18 proof status.
+- If any live file has drifted in behaviour (not just hash) from what the package expects, HALT and name the drift — a re-stage is not a silent behaviour change.
+- Install stays Ryan's tap on the new seal, as before.

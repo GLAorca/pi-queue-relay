@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+Build: repair the nba_watch_shadow scan pipeline gap the whale canary found.
+
+Evidence (canary alarm, Dec 31 21:26 PT, delivered to Ryan): wallet 0x2879ded7... traded in-scope on 2026-12-30 — Spread: Rockets (-4.5), NBA spread, $13,099 net, cell floor $10,000 — and no nba_watch_shadow detection was logged. The tape proves the wallet was active; the gap is in the shadow lane's scan pipeline (fetch / classify / log), not the wallet.
+
+Scope:
+- Inspect the nba_watch_shadow scan runs covering 2026-12-30 and find the failing stage. The RETURN names the stage and the cause with evidence — no guessing.
+- Repair that stage. Shadow lane only: the NBA whale lane stays cut for live purposes; nothing about live lanes, cells, or posting changes.
+- Prove the path: re-run python3 canary.py --lanes and show the detection now logs for the Dec 30 trade (or, if the trade can no longer be replayed through the path, a same-shape synthetic proof plus the reason).
+- If the cause turns out to be outside the scan pipeline (source data, registry), HALT and name it instead of fixing something else.

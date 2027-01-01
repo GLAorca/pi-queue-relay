@@ -1,0 +1,5 @@
+Plain job (not a workflow build): prepare the grades.jsonl correction for wager wd44e9ad — do NOT apply it.
+
+Background (job 164, FX3-6): wager wd44e9ad77484911a1d19 (VGK@CHI Dec 29, U6.5 -135, gated on Adin Hill) was graded V 0.0 because the boxscore starter list read empty; Hill started and played 60:00 with a total of 7, so the correct grade is L -1.0u. Claude's note in 164: repairing the live grades row is a tapped write, never automatic.
+
+This job: verify the row and the correct grade from the live records, prepare the exact correction (the row as it stands, the row as corrected, every downstream total the correction changes), and RETURN it staged for Ryan's tap. Apply nothing. The follow-on apply happens only on Ryan's tap, as its own step.

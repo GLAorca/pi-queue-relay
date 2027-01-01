@@ -1,0 +1,13 @@
+WORKFLOW: build
+TAP: none
+---
+Build: persist the claude_guard nft rules across Pi reboots.
+
+Background: the nft table inet claude_guard (the network guard keeping Claude sessions from reaching Pi listeners) is runtime-only — it does not survive a Pi reboot, and the guard has been silently absent after any reboot since it was set up. Open item since the supervisor build (Dec 29-30).
+
+Scope:
+- Make the existing ruleset load at boot (the mechanism is the build's choice — nftables service include, a oneshot unit, or the supervisor applying it at start) with the ruleset content itself unchanged.
+- Prove it: dump the live ruleset before, and show the boot path loads byte-identical rules (a reboot proof is NOT required if it would disrupt running work — a load-path proof plus a simulated flush-and-reload is acceptable, and the RETURN says which was done).
+- The RETURN states what happens today after a reboot (guard absent until when) versus after this install.
+
+Class: supervisor/network-class — own sealed installer on Ryan's tap (the 157/161 pattern).
