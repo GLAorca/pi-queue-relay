@@ -7,4 +7,5 @@ TAP: none
 2. Replace the tailnet ping with a GitHub reachability check (Ryan's ruling) — GitHub is the path the Pi actually depends on (relay, orders). If GitHub is reachable and everything else is clean, the post is green.
 3. Level logic: green when running right; yellow only for a real degradation, named in the post; red only for a real failure.
 4. The re-evaluation's RETURN lists every check the poster makes, its verdict (kept / fixed / removed and why), and the before/after level on a clean run.
-5. Nothing else changes: cadence stays 2 hours, content rules stay (no balances, no personal content, no picks), Pi-native timer owns it, no agent in the loop. Supervisor-class: own sealed installer, Ryan taps the seal.
+5. Alert adjustments: Ryan will work with Claude on these directly. The re-evaluation inventories every alert the poster and alertd send or hold (including the 81 held / 0 sent), and the RETURN brings adjustment proposals for Ryan to rule on — the build does not decide alert changes on its own.
+6. Nothing else changes: cadence stays 2 hours, content rules stay (no balances, no personal content, no picks), Pi-native timer owns it, no agent in the loop. Supervisor-class: own sealed installer, Ryan taps the seal.
