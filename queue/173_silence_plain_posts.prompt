@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: none
+---
+173_silence_plain_posts — plain-job Discord posts off (Ryan's ruling, Dec 31 2026: the "RETURN IN" and "ATTENTION: ended without a return" posts for plain jobs were flagged as an unapproved alert).
+
+When a plain (non-workflow) supervisor job finishes, no "RETURN IN: <job>" post and no "ATTENTION: <job> ended without a return" post goes to Discord. Both stay recorded in the alerts log / status exactly as now — the desk reads returns from there.
+
+The workflow build lines Ryan approved do not change (Started / Ship Package Staged / Install Package Staged / Install Complete / the red error line, including the 171 lines once live). Ops alerts and sandbox play posts are untouched.
+
+Supervisor-class build: own sealed installer on Ryan's tap, the 157/161 pattern. Nothing else changes.
