@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+197_repin_177 — re-pin build 177's package for the 173 supervisor (Ryan's tap, Jan 1). Read 177's RETURN first.
+
+What happened: 177 sealed with base pins recorded before build 173 installed. 173 changed the live claude_supervisor.py (29f9d7ad… → 63920b17…). 177's install_root.sh therefore refuses with "base drift: /usr/local/lib/claude-supervisor/claude_supervisor.py". Ryan tapped the 177 install (seal 3c560aab) and then tapped this re-pin.
+
+Scope, exactly:
+- Re-issue 177's package with the base pins updated to the CURRENT live values. Check every pin 177's installer records against live and report each one (unchanged / updated, with old and new hashes).
+- The payload does not change: workflow_runner.py stays byte-identical to 177's sealed file (5a27a964…). If the payload would have to change, halt and name it — that is a different build.
+- New seal over the re-pinned package; the full sweep package (re-check + MEGA + hostile) runs on the NEW seal.
+- Install stays the hand-applied root pattern (install_root.sh outside the seal, pins the new seal), on Ryan's tap of the new seal hash. The RETURN carries the new seal, the updated install_root.sh hash, and the pin table.
