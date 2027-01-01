@@ -1,0 +1,5 @@
+176_hostile_175_seal — standalone hostile sweep for build 175_runner_halt_release, whose workflow halted at the MEGA stage on a closed ACTUAL stamp (Q7-HALT, marked fixed-by-seal in that same report) before the hostile could run. The desk closed the build on that basis; this job supplies the missing third sweep on the final seal.
+
+Target: build 175's sealed package at builds/175_runner_halt_release/stage/package, seal d5747ae3fa0b79d37f7cf16988fcd7cfab6a88f4f390f4468710980e188e9fb8 (workflow_runner.py 6decd222…, base 9741cc50…).
+
+Run the standard hostile protocol against the sealed bytes: attack the halt-release change (IN_FLIGHT no longer contains HALTED) for ways it can release a gate it must not, double-start builds, lose a halt record, or break the outcome-file close. Findings stamped ACTUAL/MARGINAL/THEORETICAL with origin at discovery. End the RETURN with a clear verdict line: HOSTILE VERDICT: PASS or HOSTILE VERDICT: FAIL, and the report's sha256.
