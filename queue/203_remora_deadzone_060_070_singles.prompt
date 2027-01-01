@@ -1,0 +1,15 @@
+WORKFLOW: build
+TAP: none
+---
+203_remora_deadzone_060_070_singles — Ryan's ruling 2027-01-01 (on the Jan 1 dead-zone monthly review, VERDICT: REVIEW DUE — 0.60-0.70): open the 0.60–0.70 price slice to singles.
+
+Read the Remora price map as it stands (Amendments 15/16, ruled 2026-11-15): a selected leg priced 0.50 ≤ p < 0.80 is the dead zone — no single bet, no parlay leg. The Jan 1 review's numbers for the slice: n=108 graded, 73-35, +0.031/play at logged prices, positive two consecutive monthly reviews.
+
+The change, exactly:
+- A selected leg priced 0.60 ≤ p < 0.70 is no longer dead for SINGLES: it may be taken as a single under the same rules every other live single follows.
+- Nothing else moves. The parlay-leg exclusion still covers the whole 0.50 ≤ p < 0.80 zone, including 0.60–0.70. The 0.50–0.60 and 0.70–0.80 slices stay dead for singles. The DZ-top shadow line (0.50 ≤ p < 0.60 back-end shadow singles) is unchanged. No floor, gate, or other Remora rule changes.
+- The dead-zone comparison logging keeps running for the whole 0.50–0.80 zone exactly as before, so the monthly review can keep verifying the remaining zone and the opened slice's live record separately. The RETURN states how the opened slice's rows are marked from install forward so the review can split live singles from comparison rows.
+
+Where Remora runs is the Pi side (checkd shadow posts; posting unchanged by this build — this is the price map only). If any part of the price map also lives desk-side, name it in the RETURN; do not change desk-side code.
+
+Install pattern: if the dest is inside ship-install's allowlist the runner stages the tap itself; if not, a sealed hand-applied installer and Ryan taps the seal. Full sweep package on the final seal (re-check + MEGA + hostile), findings stamped at discovery, ACTUALs auto-fix under the standing policy.
