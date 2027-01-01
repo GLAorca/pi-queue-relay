@@ -1,0 +1,15 @@
+WORKFLOW: build
+TAP: ship-install
+---
+202_remora_evidence_recorder — the recurring evidence job build 162's F-1 named, approved by Ryan 2027-01-01 on Claude's recommendation.
+
+Read build 162's RETURN first (builds/162_remora_orig_tracking/) — F-1 is the scope: original Remora's Pi ledger (remora_orig_ledger.jsonl, installed by 162 under /home/orca-gla/orca) grades from recorded Google evidence only, and nothing records new sightings on an ongoing basis. This build ships the recurring recorder: a Pi-native timer job that runs the grading plan and appends corroborated sightings to the evidence record (remora_orig_google_evidence.json), so the hourly grade pass keeps grading new shadow posts as they settle.
+
+Rules:
+- Evidence only from Google sources, never ESPN — the same rule 162 grades under.
+- Appends only; never rewrites or drops existing sightings (162's F-7: a later package shipping the evidence file would replace it and drop Pi-added sightings — this build's recorder owns the file's growth; state in the RETURN how the file is protected from that).
+- Corroboration standard is 162's: a sighting counts when it agrees with the main-ledger row and the posted embed; anything else is recorded as unrecoverable, never guessed.
+- No staking, no posting changes, no changes to 162's grading logic or identity rules.
+- Cadence: state it in the RETURN (hourly, aligned ahead of the grade pass, is the expectation — if you choose otherwise, say why).
+- The RETURN states the first-run expectation the desk can verify: after the recorder's first pass, last_run.json / the evidence file shows the sightings appended, and the next grade pass's orig stats move past the frozen backfill line (rows 47, graded 45) as new posts settle.
+- Supervisor class rules apply: full sweep package on the final seal (re-check + MEGA + hostile), findings stamped at discovery, ACTUALs auto-fix under the standing policy.
