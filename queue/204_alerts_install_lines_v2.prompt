@@ -1,0 +1,16 @@
+WORKFLOW: build
+TAP: none
+---
+204_alerts_install_lines_v2 — successor to 179 (held frozen; its runbook pins predate the 173 and 201 installs, so it cannot install as-is). Ryan tapped "Queue the install-lines build now" 2027-01-01. This build runs ahead of the frozen line on his order.
+
+Read 179's held brief first (/home/claude/queue_hold_freeze/179_alerts_install_lines.prompt) — its scope carries in full, pins refreshed to current live. Ryan's spec, verbatim, is exactly these three lines and nothing else:
+
+- 🟢 <BUILD NAME> Install Package Staged
+- 🟢 <BUILD NAME> Install Complete
+- 🔴 <BUILD NAME> (<error>)
+
+Folded in on Ryan's ruling 2027-01-01 (F173-3): the two plain-job Discord posts build 173 left standing — "could not be launched" and the 6-hour long-run ping — go quiet the same way (recorded in the alerts log/status where the desk reads them, not posted). Nothing else about plain-job handling changes. F173-4 stands as ruled: no replacement signal for the lost noise backstop.
+
+Base pins at build start (record them in the RETURN; halt and name any drift): claude_supervisor.py 63920b17 (173), workflow_runner.py db91c944 (201). Supervisor class: own sealed installer, Ryan taps the seal. Full sweep package on the final seal (re-check + MEGA + hostile), findings stamped at discovery, ACTUALs auto-fix under the standing policy. The RETURN carries the seal, the runbook hash, the pin table, and Claude's install recommendation.
+
+179 stays frozen in queue_hold_freeze — do not release or tap it; this build supersedes it.
