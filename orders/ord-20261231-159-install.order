@@ -1,0 +1,9 @@
+PI-ORDER 1
+id: ord-20261231-159-install
+type: install
+build: 159_euro_regate
+tap: ship-install
+sha256: 724d9c2915bab548ebda12f926be82d92cc5c90ecc543180ce258ba2400f6d5a
+issued: 2027-01-01T01:47:45Z
+expires: 2027-01-01T07:47:45Z
+end-order
