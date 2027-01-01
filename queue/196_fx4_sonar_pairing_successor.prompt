@@ -1,0 +1,14 @@
+WORKFLOW: build
+TAP: ship-install
+---
+196_fx4_sonar_pairing_successor — successor to 178_fx4_sonar_pairing_retry (HALTED for rulings; all four rulings now in, Ryan Jan 1). Read 178's RETURN in full first; its evidence, repro/ and the unsealed work/ fix are the starting point.
+
+Ruled scope (Ryan, Jan 1 2027):
+- R-a: F178-1 folds in — the N-1 fixture fix (the _CascadeBase stub returns a player id) is part of this build. Without it the pairing fix is a false green.
+- R-b: F178-2 folds in — the R-3 fixture fix (page_date on the boundary rows) is part of this build.
+- R-c: the deliverable seals against the live tree /home/orca-gla/orca/euro-goalie-feed/ (the code/ tree 167 identified). The corrected test file ships in the package with that dest.
+- R-d: the real harness is supplied at /home/claude/inputs/sonar_harness/ (_harness.py, test_capture_e2e.py, fixtures/, run_all.sh, from the same base gate tree as the supplied suite). Use it to take the full-suite baseline count (the "7 failures" figure) before and after the fix; the RETURN states both counts and names any class that still fails and why.
+
+Deliverable: 178's work/ PX-3 fixture fix (real NHL_TEAM_NAMES map + the loud precondition) plus the R-a and R-b fixture fixes, in the one test file, sealed. The mutation proofs from 178 (MA/MB/MC) must bite on the sealed bytes: each guard fails when its invariant is deleted. File the revised correction note from 178's RETURN in the package (the text is in the RETURN; the gate dirs are not on this machine, so the note ships in the package for the desk to file).
+
+Nothing else: no product-code changes (nhl_goalie.py and crease/confirm.py stay byte-identical), no other test files change. If the full-suite count surfaces a NEW defect in product code, halt and name it — do not fix beyond this scope.
