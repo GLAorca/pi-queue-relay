@@ -7,4 +7,6 @@ Evidence (W8 sweep): a new F2 failure appeared in the same window as the Dec 29 
 
 Scope: reproduce the F2 failure, establish which of those three it is with evidence, and fix the side that is wrong (code if the code regressed, fixture if the fixture is stale against the Pi basis). The suite returns to 135/135, or any remaining failure is named with its cause and disposition in the RETURN. No changes to what the health checks verify or their FLAG semantics to make the test pass.
 
-Target tree note: the suite is desk-side (~/workspace/whale-tracker). If this session cannot reach that tree from the Pi, HALT and name it. Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.
+Target tree note (Ryan's ruling 2027-01-01): the suite currently runs desk-side (~/workspace/whale-tracker). Turn it into a Pi job: the suite runs Pi-native against the Pi-side code it tests, on the Pi's own schedule, and the RETURN states what now runs where. If porting is not able (a hard blocker, named with evidence) or not necessary (the suite already runs Pi-side, or the desk-side run is the correct home for a stated reason), the RETURN instead instructs the desk explicitly to disable the desk-side job — naming the exact job and what replaces it — so nothing runs in both places or in neither.
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.
