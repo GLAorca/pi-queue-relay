@@ -1,0 +1,13 @@
+WORKFLOW: build
+TAP: none
+---
+200_prompt_copy_ownership — fix the runner prompt-copy ownership trip for good (Ryan's tap, Jan 1 2027).
+
+What happened (Jan 1, 01:50 PT): the workflow runner DISABLED itself — "196_fx4_sonar_pairing_successor.queued.prompt is writable by claude; builds are held" — because its private copy at /var/lib/claude-sup/workflow/private/prompts/196_fx4_sonar_pairing_successor.queued.prompt was owned claude:claude 644. Every other build's copies there are claude-sup:claude-sup (600 or 644, owner claude-sup). The pattern: seeds the desk places directly into /home/claude/queue (the freeze-era halt-fix lane: 177, 178, 196, 197, 198, 199) produce a claude-owned queued copy; relay-staged seeds do not. 197's copy had the same defect; the desk reset both files' ownership by hand to un-stick the line. The safety trip itself is correct and stays — the defect is that legitimate seeds trip it.
+
+Scope:
+- Diagnose where the .queued.prompt copy is created and why its ownership follows the seed's arrival path. State the mechanism in the RETURN with evidence, not inference.
+- Fix it so the runner's private prompt copies (.prompt, .desk.prompt, .queued.prompt) are always owned by claude-sup and never writable by claude, regardless of how the seed arrived (relay puller, desk-placed queue file, runner-generated sweep/fix prompts).
+- The disable trip stays exactly as is for a copy that is still claude-writable after the fix path runs.
+- Proof: with the fix live in a sandbox run, a desk-placed seed's copies land claude-sup-owned and the runner stays enabled through build, sweeps and halt/outcome handling; a deliberately claude-owned copy still trips the disable.
+- Supervisor/runner class: own sealed installer (the 157/161/175 pattern), Ryan taps the seal. Nothing else changes.
