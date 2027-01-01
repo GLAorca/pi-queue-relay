@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: ship-install
+---
+210_sonar_null_projection_guard — F-P9 guard half (weekly sweep W8). The null-projection defect is resolved; the fail-loud guard was never built.
+
+Evidence (W8 sweep): F-P9 RESOLVED — Dec 26–31 projections fully populated (89/89 rows, 0 null-projection rows on all 6 live days; settled-with-error 663→751; the 96 null-settled rows are all pre-Dec 23). The Dec 23 combined install fixed the blind day, but the root cause was never found and no fail-loud-on-null guard exists: if the cause recurs, the lane goes blind silently again.
+
+Scope: add the guard only. When a live day's slate carries null projections (any row, or a share above a stated threshold — state the threshold in the RETURN and why), the lane raises a visible failure through the existing goalie alert path (the missed_card/failure line family) instead of settling quietly. The guard changes no projection, price, gate, or grading behaviour: on a clean day it is invisible. Prove both directions in the sandbox: a synthetic null day fires the alert; a clean day fires nothing.
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.

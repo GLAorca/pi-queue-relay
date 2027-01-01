@@ -1,0 +1,13 @@
+WORKFLOW: build
+TAP: ship-install
+---
+207_record_alert_idempotency — F-O2 (weekly sweep W8, MUST-FIX, 26 days stuck). record_alert has no idempotency guard, and a known duplicate row has sat untouched since Dec 6.
+
+Evidence (W8 sweep): the Dec 6 Pi duplicate pa_09e49f2ef478477b (qid 11db9ccd3a4c) is still at status `detected`, ungraded, untouched. The sweep's probe today: duplicate record_alert calls mint duplicate rows — there is no guard in code on either host.
+
+Scope, two parts:
+1. Add the idempotency guard to record_alert on the Pi (the live host): a repeat call with the same identity returns the existing row instead of minting a new one. Prove it with the sweep's probe shape — duplicate calls, one row.
+2. Dispose of the stuck row pa_09e49f2ef478477b: grade it or close it with the reason recorded, per the ledger's own rules — do not delete it. The RETURN states its final state and the read-back.
+The desk copy of the code is a frozen record, not a target: name it in the RETURN, do not change it. No changes to alert semantics, thresholds, or grading rules beyond the guard and the one row's disposition.
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.

@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: ship-install
+---
+206_orca_reconcile_receipts_fix — F-O4 (weekly sweep W8, MUST-FIX, new). Orca reconcile receipts are missing for Dec 29, 30 and 31.
+
+Evidence (W8 sweep): the receipt book's own check() reports Dec 25–28 all VERIFIED_EMPTY and Dec 29–31 missing — verified twice. The job left no run record for those nights. Bounded: zero product activity on either basis (desk 63 frozen, Pi 66) on all three nights, so what was lost is the proof, not bets. This is the same NOT_RECORDED pattern the daily sweep flagged three consecutive nights (DEF-2026-0059).
+
+Scope: find why the reconcile stopped producing receipts (no run record at all is itself a finding — a job that fails must leave a failure record, never silence), fix it, and prove it: the next nightly run produces a receipt, and a forced failure produces a visible failure record instead of nothing. Do not backfill or fabricate receipts for Dec 29–31 — those nights stay missing and named. No changes to what the reconcile checks or to product code outside the reporting lane.
+
+The RETURN states: the cause with evidence (or "cause unestablished" with what was ruled out), the fix, and the first post-fix receipt read back from the book. Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.

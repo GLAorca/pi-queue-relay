@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: none
+---
+211_health_checks_f2_regression — test_health_checks regression (weekly sweep W8). The suite went 134/135 → 133/135.
+
+Evidence (W8 sweep): a new F2 failure appeared in the same window as the Dec 29 Pi-basis change to the weekly detectors. Causation is unproven — the fail may be the basis change, a fixture the change made stale, or an unrelated break the new run exposed.
+
+Scope: reproduce the F2 failure, establish which of those three it is with evidence, and fix the side that is wrong (code if the code regressed, fixture if the fixture is stale against the Pi basis). The suite returns to 135/135, or any remaining failure is named with its cause and disposition in the RETURN. No changes to what the health checks verify or their FLAG semantics to make the test pass.
+
+Target tree note: the suite is desk-side (~/workspace/whale-tracker). If this session cannot reach that tree from the Pi, HALT and name it. Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.

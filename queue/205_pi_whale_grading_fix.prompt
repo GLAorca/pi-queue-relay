@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: ship-install
+---
+205_pi_whale_grading_fix — F-W5-2 (weekly sweep W8, MUST-FIX, worsened). The Pi whale/sharp grading path is not grading new rows.
+
+Evidence (W8 sweep, window Dec 25–31): Pi whale/sharp ledger 608 of 967 rows ungraded, up from 509 of 868 the week before — 99 new rows arrived and 99 went ungraded (100%). Remora grading on the same host works. Desk ledger is exact (546 rows, 302W-239L-1P) and is not the target.
+
+Scope: find why the Pi grading path stopped grading new rows, fix it, and prove it by read-back — the ungraded count must fall as the backlog grades, and newly arriving rows must grade on the normal cadence. No changes to grading semantics, fairs, or verdict rules: a row's grade must be what the existing rules produce. If the cause is outside the grading path (an upstream feed or a dead trigger), name it with evidence instead of working around it.
+
+The RETURN states: the cause with evidence, the fix, the backlog before/after counts, and the first new row observed grading end-to-end after the fix. Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.

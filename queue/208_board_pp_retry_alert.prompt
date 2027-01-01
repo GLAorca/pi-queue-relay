@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+208_board_pp_retry_alert — F-B1 + F-B2 (weekly sweep W8, MUST-FIX). The NHL process board's power-play data has been out for 15 straight days with no retry and no alert.
+
+Evidence (W8 sweep): Dec 17–31, every day pp_ok:false and all-null PP for all 32 teams, while the board otherwise published 7/7 days and the Dec 31 replay was exact. Cause proven by the sweep: fetch_raw dies on the NHL stats API powerplay endpoint (curl exit 22) every day. There is still no bounded retry and no staleness alert — the outage is silent.
+
+Scope: the F-B1 retry+alert build, extended to the PP fetch path. Bounded retry on the fetch (the board's existing retry shape if one exists elsewhere in the tree), and a staleness alert that fires when a data class goes null across the whole league for a day — the alert names the class and the outage length. No changes to the board's published content, ratings, or verdict semantics: on a healthy fetch the board output must be byte-identical in shape to today.
+
+Target tree note: the process board runs desk-side (~/workspace/research_notes and its daily job). If this session cannot reach that tree from the Pi, HALT and name it — do not invent a Pi copy. The RETURN states where the change landed and the first post-fix day read back (PP populated, or the alert firing with the outage named if the endpoint is still down).
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy. Sealed installer pattern per wherever the change lands; Ryan taps the seal.

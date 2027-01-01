@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: none
+---
+212_capture_e2e_class_fix — P201-6 (from build 201's register, MARGINAL, named for Ryan; Ryan ordered it briefed and pipelined 2027-01-01). test_capture_e2e.py's own E2E class fails 3 of 7 on live code.
+
+Evidence (201 RETURN): before 201, 6 of 7 errored; 201's harness repairs brought it to 3 of 7 failing. The remaining causes are later product rulings the fixtures predate — named in 201: the high_v2 cal-gap change (2.0→2.5) and the "Final not sourced" card chip. 201's brief scoped only the 20 test_fix5 tests, so this class was out of scope and not fixed.
+
+Scope: bring the E2E class current with the product rulings it predates, so all 7 pass on live code with the guards still biting (mutation proof at 196's standard: each repaired test must fail when its guard is reverted). Fixtures and stubs only — no product code changes; if a failure turns out to be a product defect rather than fixture drift, stamp it ACTUAL, name it, and halt that item for a ruling rather than fixing product code here. The file lands where 201 put it (euro-goalie-feed/code/tests/) under the same hand-applied pattern; the FX4 correction note's text stays accurate — update it in this package if the counts it quotes change.
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy (product-code ACTUALs excepted per above — those halt for a ruling).

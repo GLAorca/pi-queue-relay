@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+209_whale_weekly_detectors_fix — F-W5-1 remainder (weekly sweep W8, MUST-FIX). Two of the three weekly Orca integrity detectors emit nothing.
+
+Evidence (W8 sweep): the recall detector now runs on the Pi basis and produced its first real result (1 PASS, Liverpool 2026-12-26, $694,354.21 logged). But grouped_size and routing_label STILL emit zero rows, now on a proven Pi basis — both were unmeasured for the week and the cause is not established. (The recall half of F-W5-1 is closed; this build is the other two detectors only.)
+
+Scope: find why grouped_size and routing_label emit zero rows on the Pi basis, fix it, and prove each detector end-to-end on the current week: grouped_size reconciles the week's grouped/live logged sizes against their window tape sums, routing_label audits the week's booked check bodies' weekday/weekend labels against the fixtures' actual PT weekdays. A detector that finds nothing must still emit its zero-result row — silence is the defect shape here, and after this build a silent detector is itself a detectable failure. No changes to detector thresholds, FLAG semantics, or the recall detector.
+
+Target tree note: the health-check code is desk-side (~/workspace/whale-tracker/health_checks.py) and runs against the Pi basis. If this session cannot reach that tree from the Pi, HALT and name it. The RETURN states where the change landed, each detector's first real output read back, and the BLIND-GAP LOG line for the proving run.
+
+Full sweep package on the final seal, findings stamped at discovery, ACTUALs auto-fix under the standing policy.
