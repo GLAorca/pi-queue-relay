@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: none
+---
+179_alerts_install_lines — re-seed of 171_alerts_install_lines (closed when Ryan froze the pipeline on Dec 31; job names are single-use, so the same build returns under this number). Pi build alerts, follow-up to 157_pi_build_alerts. Ryan's ruling, Dec 31, in his exact words. Add these alerts:
+
+🟢 <BUILD NAME> Install Package Staged
+🟢 <BUILD NAME> Install Complete
+🔴 <BUILD NAME> (<error>)
+
+Nothing else changes.
