@@ -1,0 +1,18 @@
+WORKFLOW: build
+TAP: none
+---
+201_pipeline_consolidation — ONE build carrying the whole active pipeline (Ryan's ruling, Jan 1 2027: "Stop and consolidate the active pipeline into one build"). This build supersedes 197 (stopped mid-sweeps and closed), 198, 199 and 200 (never started, held by the desk). One seal, one sweep package, one install runbook, one install tap.
+
+Read first: 177's RETURN, 196's build RETURN and hostile RETURN, and the held briefs for 198/199/200 in the relay history (queue/198_fx4_reattest.prompt, queue/199_sonar_harness_fix.prompt, queue/200_prompt_copy_ownership.prompt at commit ee04512/84062d9 — their scopes carry into this build verbatim).
+
+Base state (record pins at start; if any has drifted, halt and name it): live supervisor is 173's file (63920b17…), live runner is 175's file (6decd222…), live Sonar product code nhl_goalie.py dc27849d… and crease/confirm.py 144bb163… (both must stay byte-identical — no product-code changes anywhere in this build).
+
+Part A — 177's halt fixes (payload already built and proven by 177, seal 3c560aab): the workflow_runner.py carrying Fix A (a PASS report's ACTUAL halts only when that report does not mark it closed) and Fix B (seal-time ship-install pre-flight). Adopt 177's sealed runner file byte-identical (5a27a964…) as this build's runner payload; its base IS the live runner. 177's installer's pin problem disappears: this build records its pins fresh against live, including the 173 supervisor.
+
+Part B — the prompt-copy ownership fix (200's scope): diagnose why a desk-placed seed's .queued.prompt copy lands claude:claude in /var/lib/claude-sup/workflow/private/prompts/ while relay-staged copies land claude-sup-owned, state the mechanism with evidence, and fix it so the runner's private prompt copies are always claude-sup-owned and never claude-writable regardless of arrival path. The disable trip stays exactly as is for a copy still claude-writable after the fix path runs. Sandbox proof per 200's brief.
+
+Part C — the FX-4 pairing seal (196's payload, via 198's scope): 196's two sealed files byte-identical (test_fix5_hostiles.py and FX4_CORRECTION_NOTE.md from 196's stage/package, seal 85034355…), dests under /home/orca-gla/orca/euro-goalie-feed/code/tests/. F196-1 is RULED-ACCEPTED for this content (Ryan, Jan 1) — carry it in the register as ruled, not open. F167-1, F178-1, F178-2 stand closed on this content per 196's hostile.
+
+Part D — the harness fix (199's scope, F196-1's remedy): fix test_capture_e2e.py — the df_confirmations stub accepts meta_out; stub rows carry page_date; the "future" test date is relative to today, not a fixed date that rots; the F2 fixture re-dated on or after 2026-12-15. Ship it to the same code/tests/ dest. All 20 test_fix5_hostiles tests pass on live with every guard live, mutation proofs at 196's standard. Also correct FX4_CORRECTION_NOTE.md's remedy text to match (H0-1) — the note ships in this package, so its text is part of this seal, superseding 196's note bytes for that file only; the test file in Part C stays byte-identical.
+
+Install: one package, one runbook covering both dest classes (supervisor tree via the hand-applied root pattern; the code/tests/ files under the orca allowlist — if ship-install can carry the orca part, the runbook says so and the desk runs that part through the pipe; the runbook states which). Ryan taps the one seal. The RETURN carries the seal, the manifest, the pin table recorded at build start, and Claude's install recommendation.
