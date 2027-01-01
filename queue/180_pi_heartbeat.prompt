@@ -1,0 +1,4 @@
+WORKFLOW: build
+TAP: none
+---
+180_pi_heartbeat — the Pi heartbeat slot from the Pi-finish scope, restored to the pipeline as its own build (Ryan, Dec 31). A Pi-native heartbeat: a post to Discord every 2 hours (PT) proving the box is alive. No balances, no personal content, no picks — failed unit names may post verbatim, per the standing alerting rules. Claude's earlier pipeline review recommended merging the heartbeat into the supervisor's alerting rather than a separate poster; evaluate that in the build and say which way you built it and why. Source scope: the heartbeat item in the Pi-finish package (job 055's scope; the desk-side FX-1 brief under system-health/ship_package_audit_gate/fixes/briefs/). Pi-native timer/service owns the cadence — no agent in the loop.

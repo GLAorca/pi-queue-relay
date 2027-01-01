@@ -1,0 +1,4 @@
+WORKFLOW: build
+TAP: none
+---
+182_attested_reports — the supervisor-attested sweep reports follow-up, restored to the pipeline (Ryan, Dec 31). Background: the format-2 sweep gate in ship-install binds the three sweep reports to the final seal, but a builder can author its own PASS reports — the gate binds reports to the seal, not to authorship (the G-1 caveat, Dec 30). This build closes that: sweep reports for workflow builds are produced and attested by the supervisor side, so the session that built the code cannot be the author of the reports its package is gated on. Scope from the Dec 30 sweep-gate hardening record (desk mirror: system-health/SWEEP_PROCESS_POLICY.md and the ship_package_audit_gate records). If the design needs a ruling, halt with the question named.

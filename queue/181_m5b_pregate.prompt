@@ -1,0 +1,4 @@
+WORKFLOW: build
+TAP: none
+---
+181_m5b_pregate — the M5b pregate build from the 112 migration design, restored to the pipeline (Ryan, Dec 31). Scope per the design record: the pregate order type in the pi-orders pipe — the exec path for root steps that are not installs (the stop order and the hand root steps that today have no pipeline home; see job 168's inventory §6 and job 169's RETURN blockers B-6/B-8). Read the 112 RETURN + 113 ADDENDUM and the 138 build's order grammar on the Pi first; build only what the design specifies, nothing wider. Order types enable one at a time, same as M5. Ryan's key (A-3c) stays parked unless the design makes it a hard prerequisite — if it does, halt and say so.

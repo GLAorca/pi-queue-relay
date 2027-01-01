@@ -1,0 +1,4 @@
+WORKFLOW: build
+TAP: none
+---
+183_fx1_pi_finish — FX-1, the Pi-finish re-gate, restored to the pipeline (Ryan, Dec 31). The brief of record is FX-1 in the ship-package audit gate (desk side: system-health/ship_package_audit_gate/fixes/briefs/). Known blocker, stated up front: items 2/4/5 of the Pi-finish package need the component spec the desk owes from job 055's scope (per-item spec + source files + dest paths); the heartbeat item is carved out as its own build (180). If the build reaches a part the spec doesn't cover, halt with the missing piece named rather than inventing it. The pi_finish_gate INSTALL_STOPPED.md governs the old package — nothing from it installs.

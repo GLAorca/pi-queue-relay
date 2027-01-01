@@ -1,0 +1,4 @@
+WORKFLOW: build
+TAP: none
+---
+184_makod_watchdog_fix — the makod watchdog fix, restored to the pipeline (Ryan, Dec 31). Known defect: makod's systemd watchdog (WatchdogSec=180) flapped because a blocking Kalshi curl can stall the daemon past the watchdog window; quiet since Dec 29 20:43 PT but the root cause is unfixed. The fix direction on record is the async/ping change scoped earlier (the "async/ping fix awaiting his word" in the Mako notes). Read the live makod unit and code on the Pi, confirm the root cause against the current bytes, and build the fix. Mako is staking live — the package must not change staking behaviour, gates, or sizing; watchdog/liveness only. If the current bytes show the root cause is already gone, say so in the RETURN and seal nothing.
