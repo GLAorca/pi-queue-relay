@@ -1,0 +1,82 @@
+WORKFLOW: build
+TAP: none
+---
+172_tb_reg_records_source — change where 158's Part 2 "Model Situational Accuracy -" records come from. Ryan ruled Dec 31: use the records from the Brandon review study, not the system's own (empty) ledger.
+
+WHAT: tb_system 1.2.1 (installed Dec 31, seal 3e59e6a2) computes the block's records from its own wagers/grades ledger, which holds no graded regulation bets, so every post shows 0-0 / 0-0. Instead: compute the starting per-team records from the study data below (the review study's graded NHL Regulation plays) and ship them inside tb_system as the starting records. From install forward, new graded regulation bets in the system's own ledger add on top, exactly as 1.2.1 already counts them. Nothing else in 1.2.1 changes.
+
+STUDY DATA: 66 graded NHL Regulation rows from the review study's ledger_plays.csv (desk copy: ~/workspace/system-health/tokyo_brandon_review_gate/return_data/ledger_plays.csv on the desk; the rows are reproduced verbatim below because the file is not on the Pi). Columns: game_date | matchup (as written in the study) | side (the team bet on) | result W/L | primary_overall | n_sightings | source.
+
+COUNTING RULES: graded W/L only. Bet-on record for team T = W-L of rows whose side is T. Bet-against record for team T = W-L of rows where T is the opposing team and the side is the other team. Team names as the system displays them (e.g. "Carolina Hurricanes"; the study also writes short forms like "Hurricanes" — normalize spelling variants of the same team to one team). Duplicate sightings of one play count once — the rows carry primary_overall and n_sightings for this; state the dedupe rule you applied in the RETURN.
+
+CHECK: Ryan's example when he ruled the format was "Canes 4-1" (bet on) and "Canucks 4-0" (bet against). The RETURN must print the full computed per-team table (bet-on and bet-against for every team) and explain any difference from those two numbers.
+
+INSTALL: tb_system is outside the ship-install allowlist — same sealed hand-applied installer pattern as 158, new version on top of live 1.2.1. Ryan taps the exact seal.
+
+STUDY ROWS:
+2026-10-10 | Hurricanes | side=Carolina Hurricanes | W | primary=True | sightings=1 | src=members_post
+2026-10-11 | Rangers Canucks | side=NY Rangers | W | primary=True | sightings=1 | src=members_post
+2026-10-19 | Avalanche Flyers | side=Colorado Avalanche | L | primary=True | sightings=1 | src=public_post
+2026-10-27 | Ducks Canucks | side=Anaheim Ducks | L | primary=True | sightings=1 | src=public_post
+2026-10-28 | Philadelphia Flyers @ Washington Capitals | side=Capitals | W | primary=False | sightings=2 | src=video
+2026-10-28 | Flyers @ Capitals | side=Capitals | W | primary=True | sightings=2 | src=stream
+2026-10-29 | Winnipeg Jets @ Tampa Bay Lightning | side=Lightning | W | primary=False | sightings=3 | src=video
+2026-10-29 | Columbus Blue Jackets @ Carolina Hurricanes | side=Hurricanes | W | primary=False | sightings=3 | src=video
+2026-10-29 | Lightning | side=Tampa Bay Lightning | W | primary=True | sightings=3 | src=members_post
+2026-10-29 | Hurricanes | side=Carolina Hurricanes | W | primary=True | sightings=3 | src=public_post
+2026-10-29 | Capitals | side=Capitals | W | primary=True | sightings=1 | src=members_post
+2026-10-29 | Jets @ Lightning | side=Lightning | W | primary=False | sightings=3 | src=stream
+2026-10-29 | Blue Jackets @ Hurricanes | side=Hurricanes | W | primary=False | sightings=3 | src=stream
+2026-10-30 | Winnipeg Jets @ Florida Panthers | side=Panthers | W | primary=False | sightings=4 | src=video
+2026-10-30 | Panthers | side=Florida Panthers | W | primary=True | sightings=4 | src=members_post
+2026-10-30 | Jets @ Panthers | side=Panthers | W | primary=False | sightings=4 | src=stream
+2026-10-31 | Chicago Blackhawks @ Boston Bruins | side=Boston Bruins | L | primary=False | sightings=5 | src=stream
+2026-10-31 | Chicago Blackhawks @ Boston Bruins | side=Boston Bruins | L | primary=False | sightings=5 | src=short
+2026-10-31 | Chicago Blackhawks @ Boston Bruins | side=Bruins | L | primary=False | sightings=5 | src=video
+2026-10-31 | Bruins | side=Boston Bruins | L | primary=True | sightings=5 | src=members_post
+2026-11-01 | Hurricanes | side=Carolina Hurricanes | W | primary=True | sightings=1 | src=members_post
+2026-11-02 | Colorado Avalanche @ Chicago Blackhawks | side=Avalanche | W | primary=False | sightings=6 | src=video
+2026-11-02 | Colorado Avalanche @ Chicago Blackhawks (home inferred: Colorado's road scoring cited) | side=Colorado Avalanche | W | primary=False | sightings=6 | src=stream
+2026-11-02 | Avalanche | side=Colorado Avalanche | W | primary=True | sightings=6 | src=members_post
+2026-11-03 | Colorado Avalanche vs Chicago Blackhawks | side=Colorado Avalanche | W | primary=False | sightings=6 | src=short
+2026-11-03 | Colorado Avalanche vs Chicago Blackhawks | side=Colorado Avalanche | W | primary=False | sightings=6 | src=short
+2026-11-03 | Hurricanes | side=Carolina Hurricanes | L | primary=True | sightings=2 | src=members_post
+2026-11-04 | Blackhawks @ Panthers | side=Panthers | W | primary=False | sightings=4 | src=stream
+2026-11-04 | Chicago Blackhawks @ Florida Panthers | side=Florida Panthers | W | primary=False | sightings=4 | src=video
+2026-11-04 | Panthers | side=Florida Panthers | W | primary=True | sightings=4 | src=members_post
+2026-11-05 | Carolina Hurricanes @ New York Islanders | side=Carolina Hurricanes | W | primary=False | sightings=3 | src=short
+2026-11-05 | Carolina Hurricanes @ New York Islanders | side=Hurricanes | W | primary=False | sightings=3 | src=video
+2026-11-05 | Hurricanes @ Islanders | side=Hurricanes | W | primary=True | sightings=3 | src=stream
+2026-11-12 | Hurricanes Kraken | side=Carolina Hurricanes | W | primary=True | sightings=1 | src=members_post
+2026-11-17 | Capitals @ Lightning | side=Lightning | W | primary=True | sightings=1 | src=stream
+2026-11-19 | Canucks @ Kraken (he said 'Kraken at the Canucks' but also 'Seattle is at home') | side=Kraken | W | primary=True | sightings=1 | src=stream
+2026-11-19 | Senators Flyers | side=Ottawa Senators | L | primary=True | sightings=1 | src=members_post
+2026-11-22 | Sabres vs Lightning (home side not stated) | side=Lightning regulation | L | primary=True | sightings=1 | src=stream
+2026-11-23 | Calgary Flames @ Ottawa Senators | side=Senators | W | primary=True | sightings=1 | src=stream
+2026-11-27 | Maple Leafs vs Bruins (listed order; home side not stated) | side=Bruins regulation | L | primary=True | sightings=1 | src=stream
+2026-11-27 | Golden Knights vs Sharks (listed order; home side not stated) | side=Golden Knights regulation | L | primary=True | sightings=1 | src=stream
+2026-11-27 | Blackhawks vs Rangers (listed order; home side not stated) | side=Rangers regulation | L | primary=True | sightings=1 | src=stream
+2026-11-27 | Canucks @ Flyers | side=Flyers regulation | W | primary=True | sightings=1 | src=stream
+2026-11-30 | Hurricanes Rangers | side=Carolina Hurricanes | W | primary=True | sightings=1 | src=members_post
+2026-12-03 | Utah Mammoth @ Vegas Golden Knights | side=Vegas Golden Knights | W | primary=True | sightings=1 | src=stream
+2026-12-03 | Detroit Red Wings vs Colorado Avalanche (home not stated) | side=Colorado Avalanche | W | primary=True | sightings=1 | src=stream
+2026-12-04 | Chicago Blackhawks @ St. Louis Blues | side=St. Louis Blues | W | primary=True | sightings=1 | src=stream
+2026-12-04 | Buffalo Sabres @ Vancouver Canucks | side=Buffalo Sabres | W | primary=True | sightings=1 | src=stream
+2026-12-05 | Minnesota Wild vs unknown | side=Minnesota Wild | W | primary=False | sightings=4 | src=short
+2026-12-05 | Toronto Maple Leafs vs Carolina Hurricanes | side=Carolina | L | primary=False | sightings=5 | src=short
+2026-12-05 | Philadelphia Flyers @ Minnesota Wild | side=Wild | W | primary=False | sightings=4 | src=video
+2026-12-05 | Toronto @ Carolina | side=Carolina | L | primary=False | sightings=5 | src=short
+2026-12-05 | Minnesota Wild vs unknown (opponent goalie 'Wall') | side=Minnesota Wild | W | primary=False | sightings=4 | src=short
+2026-12-05 | Philadelphia Flyers @ Minnesota Wild | side=Minnesota Wild | W | primary=True | sightings=4 | src=stream
+2026-12-05 | Dallas Stars @ Vancouver Canucks | side=Dallas Stars | W | primary=True | sightings=5 | src=stream
+2026-12-05 | Carolina Hurricanes vs Toronto Maple Leafs (home not stated) | side=Carolina Hurricanes | L | primary=True | sightings=5 | src=stream
+2026-12-05 | Carolina Hurricanes @ Toronto Maple Leafs | side=Hurricanes | L | primary=False | sightings=5 | src=video
+2026-12-06 | Oilers Blackhawks | side=Oilers | W | primary=True | sightings=1 | src=members_post
+2026-12-07 | Capitals @ Canucks | side=Capitals regulation | W | primary=False | sightings=3 | src=stream
+2026-12-07 | Capitals @ Canucks | side=Capitals regulation | W | primary=False | sightings=3 | src=video
+2026-12-07 | Capitals at Canucks | side=Washington Capitals | W | primary=True | sightings=3 | src=members_post
+2026-12-09 | Red Wings at Devils | side=New Jersey Devils | W | primary=True | sightings=1 | src=members_post
+2026-12-10 | Nashville Predators @ Vancouver Canucks | side=Nashville Predators | W | primary=True | sightings=2 | src=video
+2026-12-10 | Nashville Predators @ Vancouver Canucks | side=Nashville Predators | W | primary=False | sightings=2 | src=stream
+2026-12-12 | Canucks at Kings | side=LA Kings | L | primary=True | sightings=1 | src=members_post
+2026-12-14 | Sabres at Senators | side=Ottawa Senators | L | primary=True | sightings=1 | src=members_post
