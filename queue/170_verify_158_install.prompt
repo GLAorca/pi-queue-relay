@@ -1,0 +1,13 @@
+170_verify_158_install — read-only independent verification of the desk-run 158 install. PLAIN job, not a workflow build.
+
+Context: job 158_tb_combined (tb_system 1.2.1, SEAL.json sha256 3e59e6a27a27db32e00e2cdc95f86441824d9ed5540ba272c1ff0dc1cc53d94d) was installed by the desk as a root step on Ryan's tap at ~17:18 PT Dec 31. Ryan directed that Claude verify the install independently. This job is READ-ONLY: write nothing outside your own build dir. Do not run the installer or the rollback, and do not run any systemctl command.
+
+Verify each item and report PASS or FAIL with the value you observed:
+1. sha256sum of /home/claude/builds/158_tb_combined/stage/package/SEAL.json equals 3e59e6a27a27db32e00e2cdc95f86441824d9ed5540ba272c1ff0dc1cc53d94d.
+2. In the live tree /home/orca-gla/tb_system, run sha256sum -c against the in-tree MANIFEST.sha256: every file OK. Also report the sha256 of MANIFEST.sha256 itself (expect 82eca5d614af...).
+3. Live app/tb_system.py sha256 begins 1dcd9d77 and live app/tbs_spoken_conv.py sha256 begins ed28c9d9 (the sealed 1.2.1 payload).
+4. The live tree is version tb_system-1.2.1: use the status command if it is readable to you, otherwise the VERSION string in app/tb_system.py.
+5. The install backup exists under /var/lib/tb_system-install/3e59e6a27a27db32e00e2cdc95f86441824d9ed5540ba272c1ff0dc1cc53d94d/. If you cannot read that path, say so plainly on that line instead of failing the job.
+6. tbs_config.json is not part of the sealed payload: confirm its name does not appear in the package MANIFEST and note the config file's mtime.
+
+RETURN format: one line per check (number, PASS/FAIL, observed value), then a final verdict line: INSTALL VERIFIED, or INSTALL MISMATCH naming the failed items.
