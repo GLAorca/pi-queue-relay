@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: ship-install
+---
+198_fx4_reattest — re-stage build 196's seal with F196-1 ruled accepted (Ryan's ruling, Jan 1 2027: "Rule F196-1 accepted for this seal and scope its fix as a follow-up build (Claude's rec)").
+
+196 halted at its hostile sweep on one ground: F196-1, an open ACTUAL stamped scope=yes. The hostile confirmed the sealed bytes do exactly the three ruled items (PX-3 map, R-a N-1 stub, R-b page_date) and that F167-1, F178-1 and F178-2 are CLOSED on that seal. Ryan has now ruled F196-1 RULED-ACCEPTED for this seal.
+
+Scope, exactly:
+- Adopt 196's sealed payload byte-identical (the corrected test_fix5_hostiles.py and FX4_CORRECTION_NOTE.md from 196's stage/package). No content changes to either file. If either file's bytes differ from 196's seal (85034355…), halt and name it.
+- Carry the register forward with F196-1 stamped RULED-ACCEPTED, citing Ryan's Jan 1 ruling.
+- Seal, run the full sweep package (re-check + MEGA + hostile) on the new seal, and stage for the install tap (ship-install; dests under /home/orca-gla/orca/euro-goalie-feed/code/tests/, as 196 sealed them).
+- The RETURN states the new seal and manifest hashes for the tap.

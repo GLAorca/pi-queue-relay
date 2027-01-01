@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: ship-install
+---
+199_sonar_harness_fix — the F196-1 follow-up build (Ryan's ruling, Jan 1 2027: F196-1 ruled accepted for 196's seal, its fix scoped as a follow-up build). Read 196's build RETURN and its hostile RETURN first; the hostile's item 5 measured the full remedy in a sandbox.
+
+The defect (F196-1, ACTUAL, ORIGINAL): five guards in test_fix5_hostiles.py are dead on live because the harness in test_capture_e2e.py drifted three ways, plus the F2 fixture date:
+1. The ng.df_confirmations stub in test_capture_e2e.install() doesn't accept the meta_out parameter live added 2026-12-29 — F1 and F4 fail with TypeError.
+2. The harness stub rows carry no page_date, so R-3 refuses them — behind item 1, F1/F4 then fail on the page date.
+3. The harness's D = date(2026, 12, 20) "future date" has been in the past since 2026-12-20 — clock drift; any fixed future date rots again, so make the date relative to today rather than another fixed date.
+4. The F2 fixture is dated 2026-12-08, before live SAVES_RECORD_RESET_DATE 2026-12-15 — re-date the F2 fixture on or after 2026-12-15.
+
+Scope: fix test_capture_e2e.py (and the F2 fixture data it carries) so the full test_fix5_hostiles.py suite passes on live with all guards live — the hostile's sandbox proof reached 20/20 with these repairs. Ship the corrected test_capture_e2e.py to the same code/tests/ dest 198 installs into. No product-code changes (nhl_goalie.py, crease/confirm.py stay byte-identical); test_fix5_hostiles.py itself does not change. Also carry H0-1: correct the remedy description in FX4_CORRECTION_NOTE.md so it matches this build's actual scope (the note currently names only meta_out). Mutation proofs: the F1/F2/F4 guards must fail when their invariants are broken, same standard as 196. If any repair turns out to need a product-code change, halt and name it.
