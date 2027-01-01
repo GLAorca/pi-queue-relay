@@ -1,0 +1,13 @@
+WORKFLOW: build
+TAP: none
+---
+Build: the residual DREDGE — the final full pass over the finished state of every system, run last by Ryan's ruling (2026-11-23).
+
+Brief of record: the Dec 28 process review's redesign in full_system_dredge_gate/brief_reviewed.md — a residual, ACTUAL-first dredge (~11-14h), NOT the original 100-150h brief (the review's verdict was DO NOT RUN AS BRIEFED). Read that file first; it governs scope, method, the suggestions lane (Dec 3 directive: suggestions labelled as suggestions, no defect weight, each with its recommendation), and coverage.
+
+START CONDITIONS — check at build start and HALT naming any unmet one:
+(a) Ryan's edits to the dredge brief have been delivered and folded in (he held the dredge on Dec 29: "Before we dredge hold it because I have some edits").
+(b) Ryan's rulings U-1..U-6 from the process review are on record.
+If either is missing when the pipeline reaches this build, HALT and name which — do not run a partial dredge.
+
+Standard (Ryan, 2026-11-23): DREDGE is leave-no-stone-unturned — every flaw and bug found gets reported, not a sampled or filtered pass. Per-package verdicts plus a closing coverage report. Findings stamped ACTUAL/MARGINAL/THEORETICAL at discovery under the standing sweep policy; fixes are NOT part of this build — every adopted fix becomes its own gated build, and every suggestion lands in the return for Ryan's ruling.
