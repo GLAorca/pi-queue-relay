@@ -1,0 +1,14 @@
+WORKFLOW: build
+TAP: none
+---
+Build: DR-11 — the desk-ro read path for the Orca tree.
+
+Source of scope: job 168's RETURN, its DR-11 entry. Read it first. Build exactly what it specifies: a read-only path by which the desk-ro login can read the Orca operational tree (/home/orca-gla/orca) it needs, so that M6 can retire the desk's orca-gla login without breaking the desk's read function (169 blocker B-5).
+
+Bounds:
+- Read-only, provably: the RETURN must show a write attempt through the new path failing.
+- No new login, no sudo, no shell for desk-ro; extend the existing forced-command dispatcher pattern (the M2 pattern) or whatever mechanism 168's entry specifies — if 168's entry names a different mechanism, follow it and say so.
+- If 168's DR-11 entry is ambiguous about scope (which trees/files) or mechanism, HALT and name the ambiguity instead of inventing scope.
+- Nothing about the orca-gla login itself changes in this build; retiring it is M6.
+
+Class: supervisor/access-class — own sealed installer on Ryan's tap (the 157/161 pattern), install_root.sh outside the seal.

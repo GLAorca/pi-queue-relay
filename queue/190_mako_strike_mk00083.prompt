@@ -1,0 +1,5 @@
+Plain job (not a workflow build): apply Ryan's Dec 31 ~23:29 PT ruling striking Mako record mk-00083.
+
+Ryan ruled "Strike mk-00083" on Claude's recommendation (the M-3 item: mk-00083 is the same stale class as mk-00115, which was struck Dec 28). Apply the strike to the Mako bankroll record exactly the way mk-00115's strike was applied — a record strike entry, nothing else: no staking behaviour, gate, sizing or code changes, no other records touched.
+
+RETURN must state: where the strike entry was written, the bankroll before and after, and the read-back proving mk-00083 now stands struck alongside mk-00115.

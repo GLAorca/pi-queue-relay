@@ -1,0 +1,21 @@
+WORKFLOW: build
+TAP: none
+---
+Build: M6 — retire desk writes (the 112 migration's final step), on the scope Ryan adopted Dec 31 ~23:26 PT (Claude's list, job 168 section 6).
+
+START CONDITIONS — check each at build start and HALT naming any unmet one:
+(a) 181_m5b_pregate built and its orders live;
+(b) 188_dr11_deskro_orca_reads built and installed;
+(c) the M3 INPUT flip (INPUT=pipeline) executed;
+(d) the desk has identified process Q9-5 (PID 1626636, python3 -I - fed from stdin, started Dec 28 06:44 PT, cwd /home/orca-gla — desk's starting evidence; the identification itself is a desk input this build does not invent).
+
+Adopted scope (168 section 6, seven items):
+1. Q9-4, the Kalshi executor bearer channel: ruled treatment with a Ryan-held release factor or a named exception, plus a /stop path. The stop order's semantics are RULED (Ryan, Dec 31 ~23:34 PT): stop means HOLD in place, resumable; close is the separate final order.
+2. Q9-5 identified and removed before the retirement (desk input, see (d)).
+3. M5b pregate built and enabled before M6 (see (a)), or each Q9-6 step named manual + break-glass.
+4. stop order enabled (hold semantics per item 1); Q9-8 (goalie-switch order type or plain jobs) answered in the RETURN for Ryan's ruling if still open.
+5. DR-11 ruled and built (see (b)).
+6. INPUT=pipeline flip before M6 (see (c)).
+7. Ryan's hand steps stay Ryan's — this build PREPARES and verifies them, it does not perform them: read back orca-gla authorized_keys (line count + hash recorded), orca-gla password locked or confirmed (Q9-19), /root/.ssh reviewed (Q9-21), tailnet reviewed, allowed_signers.ryan pinned with a key that is not the desk's (H137-3).
+
+Deliverable: the retirement executed for everything the pipeline can execute, a read-back proving the desk's remaining access is read-only (desk-ro verbs work; orca-gla desk login retired per the scope), and the break-glass path named and tested as far as a build can test it. Anything that turns out to need Ryan's hand is listed as a hand step with its exact command — never performed by the build.

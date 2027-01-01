@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+Build: pin the Euro shadow lanes' backtest rules as the forward pick rules in euro_shadow (159's live tree, /home/orca-gla/orca/euro_shadow/).
+
+Ryan's ruling (Dec 31 ~23:31 PT, 159 R-1): the rules that produced the re-gate backtest numbers become the forward pick rules, so the lanes stop only recording inputs and start accruing forward picks toward their bars.
+
+Scope:
+- For each shadow lane (TOT-Czech, TOT-Swiss, RED ML Liiga/DEL/Czech/Swiss, ML-Norway, ML-AHL), take the pick rule exactly as defined in the re-gate design record (the cell definitions behind the backtest numbers: TOT-Czech +0.156 n187, TOT-Swiss +0.076 n134, Norway ML +0.043, and the RED ML / AHL cell definitions) and pin it in the lane config so load_lanes() accepts it. The RETURN must quote each lane's rule verbatim and cite where it came from in the design record; a lane whose backtest rule cannot be stated exactly from the record is left unpinned and named — do not reconstruct a rule from memory.
+- Goalie factor stays record-only in all 8 leagues (unchanged). Forward counting requirements unchanged: pinned rule made the pick, on-time T-30 capture, both starters CONFIRMED, T-30 price captured, clean settled final. Bars unchanged (TOT lanes forward_n >= 60 at their ruled ROI bars; RED ML >= 75 ROI > 0; ML-AHL >= 100 ROI > 0). Staking, posting and Kalshi routing stay absent — load_lanes() keeps refusing stake/post/route keys.
+- ML-Norway: its starter source is PROJECTED/unvalidated per 159; if the lane's rule requires confirmed starters, say in the RETURN what that means for its forward counting — do not silently accrue.
+- Nothing else in euro_shadow changes. Install: euro_shadow is inside the ship-install allowlist root; the runner stages the tap as usual.

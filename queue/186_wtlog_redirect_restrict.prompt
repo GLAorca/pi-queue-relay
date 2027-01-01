@@ -1,0 +1,13 @@
+WORKFLOW: build
+TAP: none
+---
+Build: restrict wtlog detail-fetch redirects to the original host (160 F-2, ruled by Ryan Dec 31 ~23:33 PT).
+
+Base: live wtlog 1.1.1 at /home/orca-gla/wagertalk_log/app/wtlog.py (sha 1bb0a81a...). One file changes: wtlog.py (next patch version).
+
+Scope:
+- The detail fetcher's redirect handling (_JournalRedirects, added by 160) currently follows redirects to ANY host and across schemes (https->http, even ftp://, LAN addresses included), journalling each hop. Change it to REFUSE any redirect whose host differs from the original request's host, and any scheme downgrade (https->http); a refused redirect is journalled as refused with the target named, and the detail fetch for that pick ends as a failed attempt under the existing attempt bounds (HF-2 caps unchanged).
+- Same-host redirects keep working exactly as now, journalled hop-by-hop (RC-4 behaviour preserved).
+- Fail-before tests: off-host redirect refused, scheme downgrade refused, same-host chain still followed and journalled.
+- The detail-fetch switch stays False (read back from live config through the new loader in the RETURN). Switch-OFF regression: full live corpus replayed byte-identical, 0 detail GETs — same proof as 160.
+- Nothing else changes. Install: wtlog is outside the ship-install allowlist — sealed hand-applied installer pattern (the 160 route), Ryan taps the exact seal; the install window restriction from 160's runbook (not 11:00-11:50 or 19:00-19:50 PT) carries over.
