@@ -1,0 +1,6 @@
+WORKFLOW: build
+TAP: none
+---
+178_fx4_sonar_pairing_retry — successor to build 167, which halted because the card-system test suite (tests/test_fix5_hostiles.py, the "7 failures" baseline) was not in any tree user claude could read. That blocker is removed: the suite is placed at /home/claude/inputs/test_fix5_hostiles.py (805 lines, from the sonar systems review gate copies). Read 167's RETURN first (builds/167_fx4_sonar_pairing/RETURN.md) — it carries the full scope, the PX-3 pairing-rule location in the live Sonar tree, and the drafted correction-note text for the tiles/overflow gate dirs.
+
+Do exactly what 167 was briefed to do, using the supplied suite file as the baseline: reproduce the baseline result, apply the pairing fix, show the suite moving as the brief requires, and write the correction notes where 167's RETURN says they belong. If the install destination for the fixed code is still ambiguous after reading 167's RETURN, state the ambiguity in your RETURN and seal against the live tree path 167 identified — do not invent a new tree. Nothing beyond 167's scope.

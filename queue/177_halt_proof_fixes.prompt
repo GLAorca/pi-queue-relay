@@ -1,0 +1,10 @@
+WORKFLOW: build
+TAP: none
+---
+177_halt_proof_fixes — fix the two halt causes that builds 175 and 157/161 exposed, so a halt that needs nobody's decision never stops the chain. Supervisor/runner class: own sealed installer, hand-applied on Ryan's tap (the 157/161/175 pattern). Nothing else changes.
+
+FIX A — a sweep report that says PASS and stamps an ACTUAL already marked closed in that same report must not halt the workflow. This is what halted build 175 tonight: its MEGA stamped Q7-HALT ACTUAL with the register line "fixed by this seal (closed)" and "No ACTUAL is open", and the runner halted on the stamp alone, holding the gate until the desk closed the build by hand. Change the runner's sweep-report handling: an ACTUAL stamp halts the build only when the report does not mark that finding closed/fixed-by-seal; an ACTUAL the report itself closes is recorded in the build's register and the sweeps continue. An ACTUAL with no closure marking still halts exactly as today.
+
+FIX B — fail the tap type before the sweeps, not after. Builds 157 and 161 were seeded TAP: ship-install with package destinations outside the ship-install allowlist; both ran all three sweeps and only then halted at staging on the refusal. Change the runner: when a build seals, run the same destination/allowlist pre-flight ship-install would run at staging BEFORE generating the sweep jobs; if it refuses, halt the build immediately at seal time with the refusal named in the halt reason (the halt record and the red alert line work exactly as today, and under build 175's fix the gate releases at once). If the pre-flight passes, staging proceeds exactly as today. TAP: none and TAP: pregate builds are untouched by the pre-flight.
+
+Proof required, in the runner's test setup: (1) a test sweep report that is PASS with an ACTUAL marked closed does not halt and the next sweep runs; a PASS with an unmarked ACTUAL still halts. (2) a test build whose package dests are outside the allowlist halts at seal time before any sweep job is generated, with the refusal in the halt reason; a test build with allowed dests generates its sweeps normally. Full regression suite passes.
