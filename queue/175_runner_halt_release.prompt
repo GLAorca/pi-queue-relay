@@ -1,0 +1,12 @@
+WORKFLOW: build
+TAP: none
+---
+175_runner_halt_release — a halted build must not idle the chain (Ryan's ruling, Dec 31 2026: "He should've staged an action and went to the next job").
+
+What happened, three times in one evening: 166 halted at 21:16 PT and Claude sat idle ~30 minutes until the desk closed the halt by hand; 167 halted at 21:48 and held the gate again; 169 halted at 21:52 and held it again. Every halt freezes every build behind it until a person closes it.
+
+Look into why a halt idles the chain, then fix it: when a workflow build HALTs, the halt and the action it needs stay staged and recorded for a person exactly as now (status, halt record, how to close it), and the runner releases the gate and starts the next build. The halted build itself still waits for its outcome file — releasing the gate installs nothing and closes nothing. This changes the Q-7 gate behaviour for halts; TAP_WAITING behaviour is unchanged.
+
+Prove it in the runner's test setup: force a halt on a test build and show the next build starts while the halted one stays parked. Full regression suite passes.
+
+Supervisor/runner-class build: own sealed installer on Ryan's tap, the 157/161 pattern. Nothing else changes.
