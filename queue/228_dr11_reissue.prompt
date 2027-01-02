@@ -1,0 +1,20 @@
+WORKFLOW: build
+TAP: none
+---
+Build 228 — DR-11 re-issued with Ryan's §4 rulings (supersedes 188, which HALTED on DR11-1 scope).
+
+Ryan ruled all three §4 items on 2027-01-02:
+1. Tree set (a): desk-ro's Orca reads cover ONLY state/, logs/, desk/ under /home/orca-gla/orca.
+2. Live hash checks are IN: the read path verifies live file hashes; the dest roots are the (a) trees.
+3. Mechanism (i): a desk-ro dispatcher verb + POSIX ACLs — accepting the 090 trap (ACLs on orca-gla's home can be stripped by its owner's actions) and the re-apply oneshot that restores them. NOTE: Claude recommended (ii); Ryan ruled (i). Build (i).
+
+Scope:
+1. Extend the M2 desk-ro dispatcher with verb(s) reading files under the three (a) trees only — path-canonicalised, no escape from the three roots, no shell, no writes, no sudo. The ACL grant is the minimum: read (and directory traverse) for desk-ro on exactly those trees.
+2. The live hash check: for a read under the (a) trees, the verb can also return the file's sha256 computed live at read time (root-side or ACL-side — your design, state it); the desk compares. Reads and hash reads over the same path set, nothing outside it.
+3. The ACL re-apply oneshot: a sealed, idempotent root step (script + unit or timer — your design) that re-applies the ACL grant if it is stripped, and logs when it fires. Prove: strip the ACLs by hand in the sandbox, the oneshot restores them, desk-ro reads work again.
+4. Carried by ID from 188: DR-11, Q9-4, Q9-5, Q9-6, Q9-17, Q9-19, H137-3, FX5-1, 112 O-1..O-8, 169 B-5. M6 (189) stays blocked on its other start conditions; this build clears only the DR-11 condition.
+5. Proofs: reads succeed inside each (a) tree; reads refuse outside them (including via symlink and .. escapes); hash of a changed file differs and of an unchanged file matches; desk-ro still has no shell/write/sudo (the M2 verb set otherwise unchanged); the two-day proving comparisons the desk runs are unaffected.
+6. Base pins re-taken live at build start (dispatcher and supervisor files at their then-live pins; name them). HALT naming any drift. Full sweep package on the FINAL seal.
+7. Install: sealed runbook, hand-fired by the desk as root on Ryan's tap (machinery class).
+
+Placement: machinery group, behind 226 — Ryan's rulings of 2027-01-02 cleared this scope in the machinery context; 189's start condition (b) reads this build as its DR-11 input.
