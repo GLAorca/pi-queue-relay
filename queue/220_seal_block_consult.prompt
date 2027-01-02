@@ -1,0 +1,17 @@
+PLAIN consult, read-only. No code changes, no re-sealing, no installs.
+
+Question: why are builds parking at the seal step?
+
+Verified facts (desk, 2027-01-01):
+- 183_fx1_pi_finish HALTED: "expected exactly one 'WORKFLOW-SEAL 1' block, found 0" (runner c683fbaa era).
+- 185_euro_pick_rules HALTED: same reason, "found 0" (after 217 installed; runner 36da8bcc era).
+- 184_makod_watchdog_fix HALTED: "SEAL.json src not a plain unique relative path: '.stage2_wiring/test_makod_watchdog.py'".
+- 186_wtlog_redirect_restrict sealed fine in the same period (seal 0d069a9f) and is sweeping.
+
+Investigate:
+1. Read the three halted builds' work dirs (builds/183_fx1_pi_finish, builds/184_makod_watchdog_fix, builds/185_euro_pick_rules): what did each build session actually emit at seal time — RETURN.md, any SEAL.json or stage output, and what the session produced instead of a WORKFLOW-SEAL 1 block.
+2. Read the seal instructions the sessions were given: the live build contract template (build_contract.tmpl) and each build's own prompt copy. Quote the exact seal-block requirement as written.
+3. Read the runner's seal parser (live workflow_runner.py 36da8bcc; 183/184 ran under c683fbaa — diff the seal-parsing behaviour if it changed): what exactly it scans, where (RETURN text? a file?), and what counts as a match.
+4. For 184: where did the '.stage2_wiring/...' src path come from — the session's own SEAL.json, a template default, or a runner transformation?
+
+Return: the cause class for each build (template instruction unclear or missing / session behaviour / parser mismatch / other), the evidence quoted, and ONE recommended fix with its form (template change, runner change, or brief-level instruction) and which build should carry it. Name any finding IDs per policy. This consult's recommendation goes to Ryan before anything is built.
