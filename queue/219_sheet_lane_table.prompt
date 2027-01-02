@@ -1,0 +1,14 @@
+WORKFLOW: build
+TAP: none
+---
+Build 219 — fix the NFL sheet's lane table in tb_system (the wind_pass_no "unknown lane" defect).
+
+Verified facts (desk, 2027-01-01):
+- tb_system's sheet writer classifies lanes in nfl_rows() (/home/orca-gla/tb_system/app/tb_system.py, ~line 1636): rec = 'counts' if lane in PY.LANES else 'unknown lane', where PY is the vendored tb_pyd 1.2.1 lane table (/home/orca-gla/tb_system/app/tbs_pyd_vendor.py — byte-frozen, header DO NOT EDIT, guarded by tests/test_vendor.py which re-extracts and compares).
+- The live producer tb_pyd is 1.4.0 (/home/orca-gla/tb_pyd/app/tb_pyd.py) with SIX lanes: frozen, v2, rushatt_no, wx_pass_no, gtotal_over, wind_pass_no (wind lane added 2026-12-24 under Ryan's rulings; gate wind96).
+- Result: every wind_pass_no bet stamps "unknown lane" on sheet_nfl.csv and counts toward no lane's record. Exactly three bets are affected — the only three the lane has ever struck (bets.jsonl census: wind_pass_no 3): Kirk Cousins U224.5, Josh Allen U249.5, Kyle McCord U174.5, all week 17.
+
+Scope:
+1. Bring the sheet's lane classification up to the live producer's six lanes, by the mechanism that fits the vendor-freeze contract: re-vendor the lane table from tb_pyd 1.4.0 (new vendored version, byte-compare test updated to the new extraction) OR have the sheet derive the lane set from the live producer. Your choice — state it and why in the RETURN.
+2. Requirements: wind_pass_no rows stamp 'counts'; the three existing week-17 rows reclassify on the next sheet write; every other lane's classification is unchanged (prove it: classification of all current sheet rows before vs after differs ONLY in the three wind rows); nothing in tb_pyd changes; no staking, posting, grading or bar changes — sheet classification only.
+3. tb_system installs by its own sealed installer runbook (it is outside the ship-install allowlist); Ryan taps the seal. Full sweep package (re-check + MEGA + hostile) on the FINAL seal.
