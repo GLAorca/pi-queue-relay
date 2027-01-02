@@ -1,0 +1,20 @@
+PLAIN JOB — read-only consult. Change nothing, seal nothing, install nothing.
+
+Ryan's instruction: "Make sure Claude agrees" — before the 213 re-pin build runs, he wants your agreement on the record.
+
+THE SITUATION
+- Build 213 (tap-none install path) sealed its runner change on the 204 runner (base b01fe1c8…; 213's sealed runner 10919a10…; 213 seal 4c229c86…).
+- Build 181 (M5b pregate) installed first, in Ryan's tap order, and replaced the runner (live c683fbaa…).
+- 213's installer ran on 2027-01-01 ~19:51 PT and refused: "live runner drifted from base b01fe1c8 (204)". Nothing installed.
+- The desk proposed a re-pin: rebase 213's change onto the live runner, re-seal, full sweeps, new tap. The brief is seeded as build 215 and held out of the queue pending your answer; its text is at /home/claude/queue_hold_216/215_repin_213.prompt.
+
+YOUR TASK
+Read: 213's RETURN (builds/213_tapnone_install_path/), 181's RETURN (builds/181_m5b_pregate/), the 215 brief at the path above, and the live workflow_runner.py hash. Then answer in your RETURN, first line first:
+
+1. AGREE or DISAGREE: is the re-pin in 215's brief the right way to get 213 installed?
+2. If you disagree, what is the right move instead, exactly?
+3. If you agree with corrections, name each correction to the brief precisely (the desk will fold them in and re-present to Ryan if any correction changes scope).
+4. One specific check: does 181's runner change and 213's runner change overlap in the same functions? If they do, say whether the rebase is still mechanical or becomes a merge a person should look at.
+5. Also confirm or correct the brief's item 5: what happens if 214 (install executor, in sweeps now) installs before 215 runs?
+
+Keep the RETURN short. Ryan reads your answer before 215 is released.
