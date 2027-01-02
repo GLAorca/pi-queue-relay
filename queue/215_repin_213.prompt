@@ -1,0 +1,20 @@
+WORKFLOW: build
+TAP: none
+---
+215_repin_213 — rebase build 213 (tap-none install path) onto the live runner and re-seal. Re-pin only; no scope change.
+
+WHY
+213 sealed its runner change on top of the 204 runner (live b01fe1c8…, sealed runner 10919a10…). Build 181 (M5b pregate) installed first, on Ryan's tap order, and its package replaced the runner (live is now c683fbaa…). When 213's installer ran on 2027-01-01 ~19:51 PT it correctly refused: "live runner drifted from base b01fe1c8 (204)". Nothing installed, nothing changed. This build rebases 213's change onto the current live runner so its install can proceed — the same re-pin pattern as 197 for 177.
+
+SCOPE
+1. Take 213's runner change exactly as sealed in 213 (seal 4c229c8679f5c2fb28dc76dd103bc269cb5bb12e995ecc65b57a9390015a5c4d; its stage/ and RETURN in builds/213_tapnone_install_path/) and re-apply it onto the CURRENT live workflow_runner.py (c683fbaaf474f4c5ca010d656e4939d126476de0a46905974bab53382fab83de — the 181 runner; verify this hash live at build start and HALT naming the drift if it differs).
+2. Prove the merge is clean and the behaviour is 213's: re-run 213's own proof tests against the rebased file (the sandbox tap-none carriable package + dry-run accept, the supervisor-dest halt-at-seal case, TAP staging byte-unchanged). Any conflict that changes 213's behaviour is a scope item: HALT and name it for Ryan, do not improvise.
+3. Re-seal with a fresh installer runbook pinning the new base, same install form as 213's (root copy, sha check, install <seal>, verify; refuses while a session runs or a build is in flight).
+4. Carry 213's findings register forward unchanged (F213-1..F213-13). F213-4 and F213-9 remain Ryan's confirmations — this build does not need them and does not decide them; state that in the RETURN.
+5. Also state in the RETURN, from live evidence, whether 182's installed attested-reports change and 214's pending install interact with this rebase (both touch the runner's world): if 214 installs before this build runs, the base hash in item 1 will have moved — the HALT in item 1 is the correct outcome in that case, and the RETURN should say what the new base is.
+
+CONSTRAINTS
+- Supervisor/runner class: own sealed installer runbook, Ryan taps the new seal, installer refuses while a session runs.
+- Full sweep package (re-check + MEGA + hostile) on the FINAL seal before any tap is presented — a focused verification does not count.
+- No change to 213's scope, the order grammar, the poller, ship-install, or TAP staging.
+- RETURN names the new seal, the new base, and the merge evidence in its first lines.
