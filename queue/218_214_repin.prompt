@@ -1,0 +1,18 @@
+WORKFLOW: build
+TAP: none
+---
+Build 218 — re-pin build 214 (install executor) onto the live 217 runner. Runner-pin change ONLY; 214's payload does not change.
+
+Context, all verified by the desk on 2027-01-01:
+- 217_repin_213_v2 is INSTALLED (2027-01-01 22:35:28 PT, install rc 0, verify rc 0). The live workflow runner is now 36da8bcc95b21c8dd4d3fb3a53fd2d654ac893829adfc2eca244ccd3b418f20b. Tap-none runbook attestation (213's install path) is therefore LIVE.
+- 214_install_executor is HALTED (halt_id da4ceda9e80f940f3a216570bbbfd9625b310b5c05806b6ed436ea9ac2c0a072) on hostile finding H0-1 (ACTUAL, scope-changing): the executor's main class, RELEASED tap-none builds, had no attested runbook because 213 was uninstalled. That premise is now gone.
+- 214's seal is 2a042eab570910accc1796a73e7b959757de2bfbd54ec9dd1c1747b0c329927c. Its payload: pi_orders.py d9b68619 (base d361ad7c = 181's), claude_supervisor.py 0f3087d8 (base a87681c6 = 204's), install_executor.py db7372f6 (new). Its runbook stage/install_root.sh (82e552a1) pins the runner at c683fbaa (181's) and will refuse now that 36da8bcc is live.
+
+Scope:
+1. Re-take all of 214's base pins live at build start. Expected: runner 36da8bcc (217), supervisor a87681c6 (204), pi_orders.py d361ad7c (181). HALT naming any pin that differs.
+2. Produce a NEW seal of 214's package with the payload byte-identical to seal 2a042eab and the runbook's runner pin changed from c683fbaa to 36da8bcc — that pin line is the ONLY change. Show the payload byte-identity in the RETURN (per-file sha comparison against 214's seal).
+3. The new seal's hostile sweep re-examines H0-1 against the now-live attestation: with the 217 runner live, a tap-none build's runbook is attested in its TAP record at seal time. State in the RETURN whether H0-1 is closed by 217 being live, with the mechanism named. Carry 214's register by ID (H0-1..H0-6, F-1..F-5, B-0); pin-born findings are stamped FIX-BORN and recalibrated under policy.
+4. Install form is unchanged from 214's brief: hand-fired by the desk as root on Ryan's tap of the new seal (the last hand-fired install). Do NOT flip install:runbook in ENABLED_ORDERS in this build; that flip is a separate Ryan tap after 214 installs.
+5. Full sweep package (re-check + MEGA + hostile) on the FINAL seal. No change to 214's scope, order grammar, executor design, or payload beyond the runbook pin.
+
+On release, the desk closes 214's halt with its outcome file once this build's package is the live candidate, and presents the install tap for the new seal with Claude's recommendation.
