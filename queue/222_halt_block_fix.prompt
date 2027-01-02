@@ -1,0 +1,27 @@
+WORKFLOW: build
+TAP: none
+---
+Build 222 — a machine-readable halt block for builds that cannot seal (the 183/185/187/188 defect). Runner + template build. Ryan's order 2027-01-01 23:01 PT: everything stays frozen until this is fixed; this build is the only job running.
+
+Verified cause (desk read-back, 2027-01-01):
+- templates/build_contract.tmpl line 33 tells a build session: "If you cannot produce a seal, say so in RETURN.md and omit the block: the build halts for a person."
+- Four builds followed that exactly and parked correctly, each with a real reason in prose: 183 (desk spec D-1 missing), 185 (a pin item blocks execution), 187 (base drift 1.2.1 -> 1.2.2, rebase ruling recommended), 188 (DR-11 scope unruled, rulings recommended).
+- The runner's halt reason for all four is the parser's complaint: "expected exactly one 'WORKFLOW-SEAL 1' block, found 0". The build's actual reason never reaches the halt record, the status, or the 30-min reminder — a legitimate ruling/input request is indistinguishable from a broken seal.
+- 184 is the one genuine seal-format error of the five: its session wrote a SEAL.json src of '.stage2_wiring/test_makod_watchdog.py', rejected as not a plain unique relative path.
+
+Scope:
+1. build_contract.tmpl (and fix.tmpl if it carries the same instruction): a build or fix session that cannot seal MUST end its RETURN.md with a fixed block, lines at column 0:
+
+WORKFLOW-HALT 1
+reason: <one line, plain words: why it cannot seal>
+needs: <one line: what unblocks it — a ruling, a named input, a rebase, a repair>
+end-halt
+
+Replace the line-33 prose instruction with this requirement. A RETURN carrying BOTH a seal block and a halt block is contradictory output and halts as a defect.
+2. workflow_runner.py: parse WORKFLOW-HALT 1 in build/fix RETURNs. When present (and no seal block): park the build HALTED with the halt record's reason = the block's reason line, and carry needs into the halt record and status.json so the desk and the reminder show both. When a RETURN has NEITHER block: keep today's defect halt ("expected exactly one 'WORKFLOW-SEAL 1' block, found 0") unchanged. Sealed builds' behaviour is byte-for-byte unchanged.
+3. The 184 half: state the SEAL.json src rule plainly at the seal step of the contract (every src is a plain unique relative path, no leading dot components, no stage-dir prefixes), where a session constructing its seal will read it.
+4. Proofs: (a) a no-seal RETURN with a halt block parks with the stated reason + needs; (b) a no-seal RETURN without one keeps the defect halt; (c) a RETURN with both blocks halts as contradictory; (d) the sealed path (186's and 217's cases) behaves exactly as before; (e) a fix-job RETURN can use the halt block the same way.
+5. Base pins re-taken live at build start: runner 36da8bcc (217), build_contract.tmpl f5924e83 (181), fix.tmpl 64e3071a (181), supervisor a87681c6 (204). HALT naming any drift. Full sweep package (re-check + MEGA + hostile) on the FINAL seal.
+6. Install: sealed runbook, hand-fired by the desk as root on Ryan's tap of the seal (machinery class; hold-until-installed semantics — the pipeline stays frozen until this install lands). Do not unfreeze anything in this build.
+
+On release, the desk presents the install tap with Claude's recommendation. Once installed, the parked builds' dispositions (183 desk spec, 185 pin item, 187 rebase ruling, 188 scope rulings, 184 re-seal, 186 sweep re-run) come to Ryan one at a time, and the freeze lifts only on his word.
