@@ -1,0 +1,16 @@
+WORKFLOW: build
+TAP: none
+---
+Build 224 — plain jobs that end without a return must surface to the desk.
+
+Verified defect (desk, 2027-01-01): plain job 220 (a read-only consult) ended after ~2 minutes leaving no RETURN.md. Under 173 (installed), the "ended without a return" post is silenced, so nothing anywhere told the desk; the desk found out only by checking the build dir by hand. Since Q-11 (ruled 2027-01-01), session logs are never visible to the desk, so a plain job's RETURN.md is its only deliverable — losing one silently loses the work. Ryan's order 2027-01-01 23:07 PT: this gets fixed, not left as accepted (supersedes the F173-4 leave-it for this purpose).
+
+Scope:
+1. When a plain job resolves without a RETURN.md in its build dir, the supervisor records it in the PUBLISHED workflow status (the public status.json the desk reads every check): a durable no-return entry naming the job and its resolution time, kept until the desk acknowledges it by the mechanism you design (state it — e.g. cleared when a RETURN.md later appears, or by a desk-side marker). It must survive supervisor restarts.
+2. Hard bounds: NO new Discord posts of any kind (the build alert lines are Ryan's fixed set: the 157/204 lines only); no change to how workflow builds report; no change to 173's silencing of the Discord post itself — the signal lives in published status, not in chat.
+3. The desk-ro status/taps surface should show the no-return entries without new verbs if the existing verbs can carry them (status verb preferred); if a verb change is unavoidable, name it and keep it read-only.
+4. Proofs: (a) a plain job ending without RETURN.md produces the entry on the next status publish; (b) a plain job WITH a RETURN.md produces none; (c) the entry survives a supervisor restart; (d) workflow builds are unaffected; (e) the entry clears by the designed mechanism and only by it.
+5. Base pins re-taken live at build start (supervisor a87681c6 / 204; runner and templates at their then-live pins — 222 may have changed them; take live values and name them). HALT on unexpected drift. Full sweep package on the FINAL seal.
+6. Install: sealed runbook, hand-fired by the desk as root on Ryan's tap (machinery class).
+
+Ryan's order (2027-01-01 23:12 PT): all machinery fixes staged behind 222; this build runs in the machinery group, ahead of the product line.

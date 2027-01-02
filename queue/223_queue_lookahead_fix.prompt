@@ -1,0 +1,15 @@
+WORKFLOW: build
+TAP: none
+---
+Build 223 — queue lookahead fix: a queue file that has been moved out must not start.
+
+Verified defect (desk, Dec 31 2026 – Jan 1 2027): the supervisor reads the queue internally ahead of launching. During the 215/216 queue surgery, a seed file that the desk had already moved out of /home/claude/queue still started, because the supervisor had read it before the move. Moving files is the desk's hold mechanism (freezes, queue jumps); today it is not a reliable stop for the next file in line — only killing a started session is.
+
+Scope:
+1. In the supervisor's launch path: at the moment of launch, re-verify the chosen queue file still exists in the queue with the same content the supervisor read (hash or size+mtime — your choice, state it). If it is gone or changed, do NOT launch it: re-scan the queue and pick the current lowest file. Log the skip in the supervisor's own log with the file name and reason.
+2. Cover the change case too: a file replaced in place between read and launch launches the NEW content only if it was re-read under this check — never the stale copy.
+3. Proofs: (a) read a file, move it out, attempt the launch step — nothing starts, the next file is picked; (b) read a file, replace its content, launch — the new content is what runs, or the file is re-scanned and picked fresh; (c) the normal path (no interference) launches byte-identically to today, including runner-generated sweep/fix jobs and plain jobs.
+4. Base pins re-taken live at build start: supervisor a87681c6 (204), runner 36da8bcc (217) — if 222 has installed by the time this runs, take its runner/template pins as live instead and name them. HALT naming any other drift. Full sweep package on the FINAL seal.
+5. Install: sealed runbook, hand-fired by the desk as root on Ryan's tap (machinery class). No change to queue naming, ordering, or the puller.
+
+Ryan's order (2027-01-01 23:12 PT): all machinery fixes staged behind 222; this build runs in the machinery group, ahead of the product line.

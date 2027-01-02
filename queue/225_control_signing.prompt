@@ -1,0 +1,17 @@
+WORKFLOW: build
+TAP: none
+---
+Build 225 — sign the relay's control files (H133-1, RULED by Ryan 2027-01-01 22:44 PT: "Sign the relay control files too").
+
+Verified gap (133's hostile sweep, carried since Dec 31): orders to the Pi are signed (SSHSIG, desk key, anchor pinned), but the relay's control files are not — the PAUSE file at the relay root and PIPELINE-side deletions take effect on the puller's say-so alone. Anyone who can write the relay can halt staging or block installs without a signature.
+
+Scope:
+1. The puller honours a control file only with a valid signature: PAUSE (and its removal) and any PIPELINE control/deletion the puller acts on. Signature scheme reuses the existing SSHSIG machinery — the desk pipeline key (namespace pi-pipeline) or a dedicated pi-control namespace; your choice, state it and why. The anchor is the existing pinned desk key unless you show a reason for a second anchor.
+2. An unsigned or bad-signature control is ignored and logged in the pull log with the file name and reason — never honoured, never silent.
+3. Transition safety: PAUSE is ON and unsigned right now (Ryan's freeze of 2027-01-01 22:57 PT). The cutover must not strand or silently drop that freeze: either the puller honours the pre-existing unsigned PAUSE until a signed PAUSE replaces it (grandfather rule, stated in the RETURN), or the RETURN names the exact desk step (re-issue PAUSE signed) to run at install time. Pick one and prove it.
+4. The desk side: the RETURN documents the exact signing command for each control (the desk signs with ~/.ssh/pi_pipeline_desk) and the desk verifies by read-back after the first signed control.
+5. Proofs: (a) signed PAUSE halts staging; signed removal lifts it; (b) unsigned PAUSE is ignored + logged; (c) a signature from a wrong key is ignored + logged; (d) orders processing is byte-for-byte unaffected; (e) the transition case in (3) behaves as designed.
+6. Base pins re-taken live at build start (puller and supervisor files at their then-live pins; name them). HALT on unexpected drift. Full sweep package on the FINAL seal.
+7. Install: sealed runbook, hand-fired by the desk as root on Ryan's tap (machinery class).
+
+Ryan's order (2027-01-01 23:12 PT): all machinery fixes staged behind 222; this build runs in the machinery group, ahead of the product line.
