@@ -1,0 +1,29 @@
+WORKFLOW: build
+TAP: none
+---
+214_install_executor — the supervisor fires staged runbook installs itself, in its own idle gaps, on a signed record. No desk waiters.
+
+WHY (the defect this closes)
+Runbook installs (the supervisor-tree class: 157/161/173/175/181/201/204/213) install by a sealed install_root.sh run as root while no session runs. Today the desk arms a hand-written waiter process that polls for a session gap and fires the installer. On 2027-01-01 the 181 waiter sat dead for two hours: its fire condition read a supervisor state file the current supervisor no longer writes, so the condition could never become true, and nothing noticed. Gap detection belongs to the supervisor — it is the only component that actually knows when it is idle. After this build, the desk's whole part in a runbook install is: on Ryan's tap, sign and push the install record. The supervisor does the rest.
+
+SCOPE
+1. Pending-install records. A record is created only from a desk-signed order in the relay, reusing the existing pi-orders grammar and signing (namespace pi-order, desk key, single-use id, 24h expiry). The record names: the build, its seal sha256, the runbook's sha256, and the package/stage path. Before queueing it, the consumer verifies against Pi-side state: the build is RELEASED (or TAP_WAITING-staged for its class), the seal matches the build's WORKFLOW-SEAL / TAP record where one exists, and the staged runbook's sha256 equals the record's. Any mismatch: refuse the record, post the 🔴 line naming the mismatch, consume the id.
+2. Gap execution. The supervisor holds pending records in a FIFO queue ordered by order issue time. When it is idle — no session running and no build in flight — it takes the oldest executable record, runs the runbook's install step as root through the existing root-step path, then its verify step. On verify PASS: close the record, post "🟢 <build> Install Complete". On install or verify failure: post "🔴 <build> (install failed: <one-line reason>)", keep the record out of the queue (no automatic retry of a failed installer), and name it in status until a person closes it.
+3. Held class unchanged. Records for held builds (supervisor/runner/template self-applies and anything the existing rules mark hold-until-installed) still require Ryan's second signature (.sig.ryan) exactly as the order grammar already specifies. Without it the record stays pending, visibly held in status as needs-ryan. This build must not become a route around the held rule, the A-3c parking, or any existing refusal in ship-install or the poller.
+4. Status. public/status.json gains a pending_installs list: build, seal, state (pending / held-needs-ryan / installing / failed), issued time. The desk reads installs from there — no log polling.
+5. Interaction with what exists: the 204 install watch keeps its role for tap-none packages (it watches dest hashes; this executor is what makes them change for the runbook class). TAP-build staging, the order grammar's other types, ship-install and the poller are unchanged except where this build's RETURN names a necessary touch as a scope item for Ryan.
+
+PROOF (sandbox, at the standard of the recent supervisor builds)
+- A sandbox pending record for a fake runbook build fires in a session gap, verify passes, 🟢 posts, record closes.
+- A record with a wrong runbook sha is refused with the 🔴 line and the id consumed.
+- A held record without .sig.ryan stays pending and shows needs-ryan; with it, it executes.
+- Two records execute in issue order, never concurrently; the second waits for the next gap.
+- A failing installer posts 🔴 once and is not retried.
+- A record arriving while a build is in flight waits; it never interrupts a session.
+- Existing behaviour byte-checked where claimed unchanged (TAP staging, the 204 watch, status.json's prior fields keep their shape).
+
+CONSTRAINTS
+- Supervisor/runner class: this build ships its own sealed installer runbook, Ryan taps the seal, the installer refuses while a session runs or a build is in flight. This build's own install is the last hand-fired one.
+- Full sweep package (re-check + MEGA + hostile) on the final seal before any tap is presented.
+- Findings stamped ACTUAL / MARGINAL / THEORETICAL at discovery; ACTUAL fix rounds cycle automatically per the standing rules.
+- RETURN states plainly: the exact desk steps for the first real use (expected: sign order, push, read status), and any class of install this does NOT cover.
