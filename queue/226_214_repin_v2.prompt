@@ -1,0 +1,19 @@
+WORKFLOW: build
+TAP: none
+---
+Build 226 — re-pin build 214's runbook to the live runner (supersedes 218, which HALTED correctly on pin drift).
+
+218's halt record (under the 222 runner, reason + needs carried): 214's base pins differ from the brief — 222's install changed the runner and both templates after 218 was briefed. Its stated need: "a re-brief naming the live pins (runner ae732970, templates 983647fb/5c2261d0) and allowing the runbook's seal-identity lines (SEAL=, PKG=, package name) to change alongside the pin lines." This brief is that re-brief.
+
+Scope:
+1. Take build 214_install_executor's sealed package (seal 2a042eab570910accc1796a73e7b959757de2bfbd54ec9dd1c1747b0c329927c, stage/install_root.sh sha 82e552a1ff1fca6dac680bcd1129634d08f4abc1a7524482483066582e1fcd00) and re-pin its runbook ONLY:
+   - the runner pin c683fbaa… (181's, named in 214's runbook) → the LIVE runner ae732970ccd7ed120031171bf48b7407608ddcb93449148517f77ccaea4bc8e4 (222's, which carries 217's tap-none attestation plus the halt block);
+   - template pins, if the runbook names them, → the live values build_contract 983647fb0a60f74041af474ae03990ee74b35705e8c2b7fe73c925a3309326b3, fix 5c2261d0beaa56e88e3a0e179489ec8197b19f4918f311f59be91d5f77e1dbe9;
+   - the runbook's seal-identity lines (SEAL=, PKG=, package name) may change alongside the pin lines — they identify THIS build's new package, not 214's.
+   Everything else in 214's payload (pi_orders.py d9b68619…, claude_supervisor.py 0f3087d8…, install_executor.py db7372f6…) stays byte-identical to seal 2a042eab — prove it with a per-file sha comparison in the RETURN.
+2. Base pins re-taken live at build start: runner ae732970 (222), supervisor a87681c6 (204), pi_orders.py d361ad7c (181), templates 983647fb/5c2261d0 (222). HALT naming any drift. Note: builds 223/224/225 run in this same machinery group and may change the supervisor or runner — if a pin has moved because one of them installed, HALT and name it; do not chase a moving base.
+3. The hostile sweep re-examines 214's H0-1 against the now-live tap-none runbook attestation (live since 217, carried in 222's runner) and states plainly whether H0-1 is closed. 214's register carried by ID: H0-1..H0-6, F-1..F-5, B-0.
+4. Full sweep package on the FINAL seal. TAP none: install is hand-fired by the desk as root on Ryan's tap of the new seal. Do NOT flip install:runbook in ENABLED_ORDERS in this build — that flip is a separate Ryan tap after 214 installs.
+5. On this build's release, 214's own halt stays parked until this package installs; the desk closes 214 with its outcome file at that point.
+
+Ryan's machinery-group order (2027-01-01/02): 222 installed first; this build is in the machinery group ahead of the frozen product line.
