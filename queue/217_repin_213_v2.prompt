@@ -1,0 +1,30 @@
+WORKFLOW: build
+TAP: none
+---
+217_repin_213_v2 — rebase build 213 (tap-none install path) onto the live runner and re-seal. Re-pin only; no scope change. This brief supersedes 215 (seeded, never run, name dead) and folds in corrections C1–C5 from the 216 consult, which Claude returned as AGREE WITH CORRECTIONS. Ryan ruled the install order on 2027-01-01: this build's install goes FIRST, before 214's.
+
+WHY
+213 sealed its runner change on top of the 204 runner (base b01fe1c8…; 213's sealed runner 10919a10…; 213 seal 4c229c86…). Build 181 (M5b pregate) installed first, in Ryan's tap order, and replaced the runner (live c683fbaa…). 213's installer ran on 2027-01-01 ~19:51 PT and correctly refused: "live runner drifted from base b01fe1c8 (204)". Nothing installed. This build rebases 213's change onto the current live runner — the re-pin pattern of 197 for 177 — with the merge done explicitly, because the 216 consult showed the two runner changes overlap.
+
+MERGE FACTS (from the 216 consult — verify, don't re-derive blindly)
+- Functions changed by both 181 and 213 against the 204 base: _finalize, _on_sealed, _snapshot, parse_seal_block.
+- The 3-way merge has 3 conflict hunks:
+  1. Module level, trivial: 213's TAPNONE_RUNBOOK_RULE/runbook_rule and 181's parse_exec_keys were added at the same spot. Keep both.
+  2. _snapshot, additive: 181's exec→SEAL binding block sits beside 213's change to the `if b["tap"] in RUNBOOK_TAPS` condition. Keep 181's block, then 213's condition.
+  3. _finalize, structural — the one that matters: 213 moved the runbook-attest block out of the else: branch and widened its condition; 181 added `rec["exec"] = …` (pregate) inside that else:, after the runbook block. Where 181's line goes decides the key order of the pregate TAP record, which is sha-bound and poller-trusted. Expected resolution: 181's pregate line goes right after 213's moved runbook block, at the same level; its `tap == "pregate"` guard keeps it correct; pregate TAP records must stay byte-identical to 181's, and a test must prove that.
+- _on_sealed and parse_seal_block merged without conflict. Order in _on_sealed: 181's halt for exec keys on a non-pregate tap runs before 213's tap-none pre-flight. Both paths halt; acceptable, but a test must cover it.
+
+SCOPE
+1. (C1) Re-take ALL 12 of 213's base pins live at build start — not just the runner. Expected table: runner c683fbaaf474f4c5ca010d656e4939d126476de0a46905974bab53382fab83de, build_contract.tmpl f5924e83…, fix.tmpl 64e3071a…, supervisor a87681c6…, ship-install e3fdd62d…, the rest as 213's runbook recorded them. HALT naming any pin that differs from its expected value.
+2. (C2) Resolve the three hunks above; show each resolution in the RETURN. Show an AST diff of the rebased runner vs c683fbaa that touches only 213's function set. A hunk that cannot be resolved without changing either build's behaviour is a HALT for Ryan — name it, do not improvise.
+3. (C2) Proof, all against the rebased runner with base = c683fbaa: re-run 213's proofs (t_tapnone 23, t_alerts 32, the rehearsal, the byte-identical TAP proof) with the TAP proof extended by a pregate-with-exec scenario proving pregate TAP records stay byte-identical to 181's; AND re-run 181's runner-side suites (t_181 E/R/R2/F, t_e2e181). A rebase that silently drops 181 behaviour is the failure this item exists to catch.
+4. (C4) 182 is NOT installed (live ship-install is e3fdd62d; 182 sealed f5bab3d5). Run the tn_carriable proof against sandbox copies of BOTH ship-install versions, so 182 can install in either order relative to this build.
+5. (C3) Install order is ruled: this build installs before 214. The supervisor pin (item 1) covers the interlock — if 214 is somehow already installed when this build runs, rebase onto the 214 supervisor as well, run the harness's real main() with it, and say so in the RETURN.
+6. Re-seal with a fresh installer runbook pinning the new bases, same install form as 213's (root copy, sha check, install <seal>, verify; refuses while a session runs or a build is in flight).
+7. (C5) Carry 213's findings register forward BY ID (F213-1..F213-13). Any finding born from the merge resolutions is stamped FIX-BORN and recalibrated under policy §1.3. Restate F213-2 and F213-12 against the 181 runner (their text names 204). F213-4 and F213-9 remain Ryan's confirmations — this build does not need them and does not decide them; state that in the RETURN.
+
+CONSTRAINTS
+- Supervisor/runner class: own sealed installer runbook, Ryan taps the new seal, installer refuses while a session runs.
+- Full sweep package (re-check + MEGA + hostile) on the FINAL seal before any tap is presented — a focused verification does not count.
+- No change to 213's scope, the order grammar, the poller, ship-install, or TAP staging beyond what the merge requires.
+- RETURN names the new seal, the new bases, and the merge evidence in its first lines.
